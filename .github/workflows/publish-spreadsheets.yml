@@ -1,0 +1,52 @@
+name: Publish OpenVerb Spreadsheets
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload the verified wheel to production PyPI
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python tools/check_libraries.py --release spreadsheets
+      - run: python -m pip wheel --no-deps ./libraries/spreadsheets -w dist
+      - name: Verify the release wheel
+        run: |
+          python -m venv .release-venv
+          .release-venv/bin/python -m pip install dist/*.whl
+          .release-venv/bin/python -m unittest discover -s libraries/spreadsheets/tests -v
+          .release-venv/bin/python libraries/spreadsheets/examples/demo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spreadsheet-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: spreadsheet-wheel
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
