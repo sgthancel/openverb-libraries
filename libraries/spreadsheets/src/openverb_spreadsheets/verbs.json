@@ -1,0 +1,117 @@
+{
+  "namespace": "openverb.spreadsheets",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for reading and updating local Excel workbooks.",
+  "verbs": [
+    {
+      "name": "workbook.list_sheets",
+      "category": "spreadsheets",
+      "description": "List worksheet names in the current workbook.",
+      "params": {},
+      "returns": {
+        "sheets": {
+          "type": "array<string>",
+          "description": "Worksheet names in workbook order."
+        }
+      }
+    },
+    {
+      "name": "sheet.read_range",
+      "category": "spreadsheets",
+      "description": "Read a rectangular A1 range, returning formula text for formula cells.",
+      "params": {
+        "sheet": {
+          "type": "string",
+          "description": "Worksheet name.",
+          "required": true
+        },
+        "range": {
+          "type": "string",
+          "description": "Rectangular A1 range such as A1:B3.",
+          "required": true
+        }
+      },
+      "returns": {
+        "sheet": {
+          "type": "string",
+          "description": "Worksheet name."
+        },
+        "range": {
+          "type": "string",
+          "description": "The requested A1 address or rectangle."
+        },
+        "values": {
+          "type": "array<array>",
+          "description": "Rows of cell values."
+        }
+      }
+    },
+    {
+      "name": "sheet.preview_update",
+      "category": "spreadsheets",
+      "description": "Preview a rectangular write of literal values and return its preview ID.",
+      "params": {
+        "sheet": {
+          "type": "string",
+          "description": "Worksheet name.",
+          "required": true
+        },
+        "range": {
+          "type": "string",
+          "description": "Rectangular A1 range such as A1:B3.",
+          "required": true
+        },
+        "values": {
+          "type": "array<array>",
+          "description": "Rows of JSON scalar values with dimensions matching the range.",
+          "required": true
+        }
+      },
+      "returns": {
+        "preview_id": {
+          "type": "string",
+          "description": "ID of the preview within this workbook session."
+        },
+        "sheet": {
+          "type": "string",
+          "description": "Worksheet name."
+        },
+        "changes": {
+          "type": "array<object>",
+          "description": "Changed cells with their addresses and before and after values."
+        }
+      }
+    },
+    {
+      "name": "sheet.apply_update",
+      "category": "spreadsheets",
+      "description": "Write the approved preview to a new workbook copy and return the changed cells.",
+      "params": {
+        "preview_id": {
+          "type": "string",
+          "description": "ID returned by sheet.preview_update.",
+          "required": true
+        }
+      },
+      "requires_confirmation": true,
+      "returns": {
+        "preview_id": {
+          "type": "string",
+          "description": "ID of the preview within this workbook session."
+        },
+        "output": {
+          "type": "string",
+          "description": "Output workbook filename."
+        },
+        "sheet": {
+          "type": "string",
+          "description": "Worksheet name."
+        },
+        "changes": {
+          "type": "array<object>",
+          "description": "Changed cells with their addresses and before and after values."
+        }
+      }
+    }
+  ]
+}

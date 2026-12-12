@@ -1,0 +1,105 @@
+{
+  "namespace": "openverb.cad",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for local DXF drawings.",
+  "verbs": [
+    {
+      "name": "drawing.list_objects",
+      "category": "cad",
+      "description": "List model-space objects.",
+      "params": {},
+      "returns": {
+        "objects": {
+          "type": "array<object>",
+          "description": "DXF handles, types, and layers."
+        }
+      }
+    },
+    {
+      "name": "drawing.draw_line",
+      "category": "cad",
+      "description": "Add a line to the working drawing.",
+      "params": {
+        "start": {
+          "type": "array<number>",
+          "description": "Start XYZ coordinate.",
+          "required": true
+        },
+        "end": {
+          "type": "array<number>",
+          "description": "End XYZ coordinate.",
+          "required": true
+        }
+      },
+      "returns": {
+        "object_id": {
+          "type": "string",
+          "description": "DXF entity handle."
+        }
+      }
+    },
+    {
+      "name": "drawing.draw_polyline",
+      "category": "cad",
+      "description": "Add an open or closed planar polyline.",
+      "params": {
+        "points": {
+          "type": "array<array>",
+          "description": "XYZ points at one elevation.",
+          "required": true
+        },
+        "closed": {
+          "type": "boolean",
+          "description": "Close the polyline.",
+          "required": false
+        }
+      },
+      "returns": {
+        "object_id": {
+          "type": "string",
+          "description": "DXF entity handle."
+        }
+      }
+    },
+    {
+      "name": "drawing.draw_text",
+      "category": "cad",
+      "description": "Add a plain text label.",
+      "params": {
+        "text": {
+          "type": "string",
+          "description": "Single-line label.",
+          "required": true
+        },
+        "position": {
+          "type": "array<number>",
+          "description": "Label XYZ coordinate.",
+          "required": true
+        },
+        "height": {
+          "type": "number",
+          "description": "Positive height in drawing units.",
+          "required": true
+        }
+      },
+      "returns": {
+        "object_id": {
+          "type": "string",
+          "description": "DXF entity handle."
+        }
+      }
+    },
+    {
+      "name": "drawing.export_dxf",
+      "category": "cad",
+      "description": "Export the drawing to the host-selected new DXF file.",
+      "params": {},
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        }
+      }
+    }
+  ]
+}

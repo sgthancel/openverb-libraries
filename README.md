@@ -1,0 +1,41 @@
+# OpenVerb Libraries
+
+A standalone monorepo for new domain libraries for OpenVerb, the open standard for AI actions. Existing OpenVerb repositories are upstream references and dependencies.
+
+| Library | Status | Implementation |
+|---|---|---|
+| [Spreadsheets](libraries/spreadsheets/) | Pilot | Python adapter for local XLSX workbooks |
+| [CAD](libraries/cad/) | Pilot | Python adapter for local DXF drawings |
+
+Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
+
+## Run the spreadsheet pilot
+
+From the repo root with Python 3.11 or newer:
+
+```sh
+python -m venv .venv
+# Use .venv/Scripts/activate on Windows (activate.bat in Command Prompt).
+source .venv/bin/activate
+python -m pip install ./libraries/spreadsheets
+python libraries/spreadsheets/examples/demo.py
+python -m unittest discover -s libraries/spreadsheets/tests -v
+```
+
+## Add a library
+
+```sh
+python tools/new_library.py documents --description "OpenVerb actions for document editing"
+python tools/check_libraries.py
+```
+
+Add verb definitions to the generated `verbs.json`, register handlers with the [OpenVerb Python executor](https://www.openverb.org/guides/python-ai-agent), and document the result fields and errors. Add at least one example that runs against the installed package and demonstrates the workflow. The current scaffold targets Python. Other adapters and distributions can reuse the same JSON manifest.
+
+## Build an individual release artifact
+
+```sh
+python tools/check_libraries.py --release spreadsheets
+python -m pip wheel --no-deps ./libraries/spreadsheets -w dist
+```
+
+CI installs the built spreadsheet wheel into a clean environment, runs tests, and runs the demo. Add future libraries to CI when they have runnable implementations. Artifact upload to a package registry is a separate step.
