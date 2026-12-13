@@ -1,0 +1,22 @@
+{
+  "name": "@openverb/design",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for inspecting and editing SVG artboards.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./verbs.json": "./verbs.json"
+  },
+  "files": ["src", "verbs.json", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "@openverb/runtime": "2.0.0-beta.3",
+    "@xmldom/xmldom": "^0.9.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/design"
+  },
+  "publishConfig": {"access": "public"}
+}

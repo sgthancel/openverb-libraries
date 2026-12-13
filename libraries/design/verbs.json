@@ -1,0 +1,267 @@
+[
+  {
+    "id": "canvas.list_artboards",
+    "version": "0.1.0",
+    "summary": "List SVG artboards and their editable layers.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "artboards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "artboard_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "title": {
+                "type": "string"
+              },
+              "layers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "layer_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "kind": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "layer_id",
+                    "kind"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "artboard_id",
+              "title",
+              "layers"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "artboards"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "design/canvas.list_artboards"
+  },
+  {
+    "id": "layer.inspect",
+    "version": "0.1.0",
+    "summary": "Inspect editable properties for a layer in an artboard.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "artboard_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "layer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "artboard_id",
+        "layer_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "layer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "type": "string"
+        },
+        "editable": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "text",
+              "fill",
+              "stroke",
+              "image"
+            ]
+          }
+        },
+        "properties": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "fill": {
+              "type": "string"
+            },
+            "stroke": {
+              "type": "string"
+            },
+            "image": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "layer_id",
+        "kind",
+        "editable",
+        "properties"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "design/layer.inspect"
+  },
+  {
+    "id": "component.set_property",
+    "version": "0.1.0",
+    "summary": "Change one supported layer property.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "artboard_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "layer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "property": {
+          "enum": [
+            "text",
+            "fill",
+            "stroke",
+            "image"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "artboard_id",
+        "layer_id",
+        "property",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "artboard_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "layer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "property": {
+          "enum": [
+            "text",
+            "fill",
+            "stroke",
+            "image"
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "artboard_id",
+        "layer_id",
+        "property",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "design.artboard.edit"
+    ],
+    "visibility": "public",
+    "handler": "design/component.set_property"
+  },
+  {
+    "id": "artboard.export",
+    "version": "0.1.0",
+    "summary": "Export the current artboard as SVG.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "artboard_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "artboard_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "artboard_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "content_type": {
+          "const": "image/svg+xml"
+        },
+        "svg": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "artboard_id",
+        "content_type",
+        "svg"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "design/artboard.export"
+  }
+]
