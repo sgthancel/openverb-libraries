@@ -1,0 +1,111 @@
+{
+  "namespace": "openverb.issue_tracking",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for GitHub issue search and reviewed bug reports.",
+  "verbs": [
+    {
+      "name": "issue.search",
+      "category": "issue-tracking",
+      "description": "Find related GitHub issues in the selected repository.",
+      "params": {
+        "phrase": {
+          "type": "string",
+          "description": "Text phrase to search in issue titles and bodies.",
+          "required": true
+        },
+        "page": {
+          "type": "number",
+          "description": "Optional one-based results page.",
+          "required": false
+        }
+      },
+      "returns": {
+        "issues": {
+          "type": "array<object>",
+          "description": "Matching issue summaries."
+        },
+        "next_page": {
+          "type": "number",
+          "description": "Next page, or zero when finished."
+        }
+      }
+    },
+    {
+      "name": "issue.read",
+      "category": "issue-tracking",
+      "description": "Read a GitHub issue in the selected repository.",
+      "params": {
+        "number": {
+          "type": "number",
+          "description": "GitHub issue number.",
+          "required": true
+        }
+      },
+      "returns": {
+        "issue": {
+          "type": "object",
+          "description": "Issue metadata and Markdown body."
+        }
+      }
+    },
+    {
+      "name": "issue.preview_create",
+      "category": "issue-tracking",
+      "description": "Prepare a bug report and optionally link a GitHub release.",
+      "params": {
+        "title": {
+          "type": "string",
+          "description": "Issue title.",
+          "required": true
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown bug report.",
+          "required": true
+        },
+        "release_tag": {
+          "type": "string",
+          "description": "Optional GitHub release tag to link.",
+          "required": false
+        }
+      },
+      "returns": {
+        "preview_id": {
+          "type": "string",
+          "description": "Session-local preview ID."
+        },
+        "repository": {
+          "type": "string",
+          "description": "Target repository name."
+        },
+        "title": {
+          "type": "string",
+          "description": "Exact title for review."
+        },
+        "body": {
+          "type": "string",
+          "description": "Exact Markdown body for review."
+        }
+      }
+    },
+    {
+      "name": "issue.create",
+      "category": "issue-tracking",
+      "description": "Create the exact issue preview approved by the host.",
+      "params": {
+        "preview_id": {
+          "type": "string",
+          "description": "The preview ID approved by the host.",
+          "required": true
+        }
+      },
+      "requires_confirmation": true,
+      "returns": {
+        "issue": {
+          "type": "object",
+          "description": "Metadata and body for the created GitHub issue."
+        }
+      }
+    }
+  ]
+}
