@@ -1,0 +1,30 @@
+name: Check Diagrams npm package
+
+on:
+  push:
+    paths: ['libraries/diagrams/**', '.github/workflows/check-diagrams.yml']
+  pull_request:
+    paths: ['libraries/diagrams/**', '.github/workflows/check-diagrams.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-diagrams:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/diagrams --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" @viz-js/viz@3.32.0
+          node node_modules/@openverb/diagrams/examples/demo.js

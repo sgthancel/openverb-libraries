@@ -18,6 +18,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Databases](libraries/databases/) | Pilot | Python adapter for read-only SQLite inspection and queries |
 | [Dashboards](libraries/dashboards/) | npm pilot | In-memory views, filters, chart data, and CSV export |
 | [Design](libraries/design/) | npm pilot | SVG artboard and layer editing |
+| [Diagrams](libraries/diagrams/) | npm pilot | Directed process graphs and Graphviz DOT export |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
