@@ -1,0 +1,67 @@
+{
+  "namespace": "openverb.notebooks",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for reading saved Jupyter notebooks.",
+  "verbs": [
+    {
+      "name": "notebook.inspect",
+      "category": "notebooks",
+      "description": "List cells in the current notebook.",
+      "params": {},
+      "returns": {
+        "cells": {
+          "type": "array<object>",
+          "description": "Cell indices, types, and saved output counts."
+        }
+      }
+    },
+    {
+      "name": "cell.read",
+      "category": "notebooks",
+      "description": "Read the source of one cell.",
+      "params": {
+        "index": {
+          "type": "number",
+          "description": "Zero-based cell index.",
+          "required": true
+        }
+      },
+      "returns": {
+        "index": {
+          "type": "number",
+          "description": "Zero-based cell index."
+        },
+        "type": {
+          "type": "string",
+          "description": "Notebook cell type."
+        },
+        "source": {
+          "type": "string",
+          "description": "Cell source text."
+        }
+      }
+    },
+    {
+      "name": "output.export",
+      "category": "notebooks",
+      "description": "Export saved plain-text results from a code cell.",
+      "params": {
+        "index": {
+          "type": "number",
+          "description": "Zero-based cell index.",
+          "required": true
+        }
+      },
+      "returns": {
+        "outputs": {
+          "type": "array<object>",
+          "description": "Original output indices, kinds, and text."
+        },
+        "omitted_count": {
+          "type": "number",
+          "description": "Number of saved outputs omitted from the export."
+        }
+      }
+    }
+  ]
+}
