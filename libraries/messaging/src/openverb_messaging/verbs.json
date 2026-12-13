@@ -1,0 +1,133 @@
+{
+  "namespace": "openverb.messaging",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for searching Slack messages and posting reviewed thread replies.",
+  "verbs": [
+    {
+      "name": "channel.search",
+      "category": "messaging",
+      "description": "Search Slack messages using a Slack query.",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "Slack search query, optionally scoped with in:channel.",
+          "required": true
+        },
+        "page": {
+          "type": "number",
+          "description": "One-based search results page.",
+          "required": false
+        }
+      },
+      "returns": {
+        "matches": {
+          "type": "array<object>",
+          "description": "Matching message IDs, conversations, text, and permalinks."
+        },
+        "next_page": {
+          "type": "number",
+          "description": "Next page number, or zero when finished."
+        }
+      }
+    },
+    {
+      "name": "thread.read",
+      "category": "messaging",
+      "description": "Read a page of a Slack thread.",
+      "params": {
+        "channel_id": {
+          "type": "string",
+          "description": "Slack conversation ID.",
+          "required": true
+        },
+        "thread_ts": {
+          "type": "string",
+          "description": "Timestamp ID of the parent message.",
+          "required": true
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Optional Slack continuation cursor.",
+          "required": false
+        }
+      },
+      "returns": {
+        "messages": {
+          "type": "array<object>",
+          "description": "Message IDs, authors, and text."
+        },
+        "next_cursor": {
+          "type": "string",
+          "description": "Continuation cursor, or an empty string."
+        }
+      }
+    },
+    {
+      "name": "message.draft",
+      "category": "messaging",
+      "description": "Prepare a local Slack thread reply for review.",
+      "params": {
+        "channel_id": {
+          "type": "string",
+          "description": "Slack conversation ID.",
+          "required": true
+        },
+        "thread_ts": {
+          "type": "string",
+          "description": "Timestamp ID of the parent message.",
+          "required": true
+        },
+        "text": {
+          "type": "string",
+          "description": "Reply text.",
+          "required": true
+        }
+      },
+      "returns": {
+        "draft_id": {
+          "type": "string",
+          "description": "Session-local draft ID."
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "Slack conversation ID."
+        },
+        "thread_ts": {
+          "type": "string",
+          "description": "Parent message ID."
+        },
+        "text": {
+          "type": "string",
+          "description": "Exact reply text for review."
+        }
+      }
+    },
+    {
+      "name": "message.post",
+      "category": "messaging",
+      "description": "Post a host-approved reply draft to its Slack thread.",
+      "params": {
+        "draft_id": {
+          "type": "string",
+          "description": "The exact draft approved by the host.",
+          "required": true
+        }
+      },
+      "requires_confirmation": true,
+      "returns": {
+        "channel_id": {
+          "type": "string",
+          "description": "Slack conversation ID."
+        },
+        "thread_ts": {
+          "type": "string",
+          "description": "Parent message ID."
+        },
+        "message_ts": {
+          "type": "string",
+          "description": "New Slack message ID."
+        }
+      }
+    }
+  ]
+}
