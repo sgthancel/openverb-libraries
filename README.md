@@ -6,6 +6,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 |---|---|---|
 | [Spreadsheets](libraries/spreadsheets/) | Pilot | Python adapter for local XLSX workbooks |
 | [CAD](libraries/cad/) | Pilot | Python adapter for local DXF drawings |
+| [Documents](libraries/documents/) | Pilot | Python adapter for local DOCX templates |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
@@ -38,4 +39,4 @@ python tools/check_libraries.py --release spreadsheets
 python -m pip wheel --no-deps ./libraries/spreadsheets -w dist
 ```
 
-CI builds and installs the spreadsheet and CAD wheels in clean environments on Windows and Linux. It runs the spreadsheet tests and both demos. Artifact upload to a package registry is a separate step.
+CI builds and installs each pilot wheel in clean environments on Windows and Linux. It runs the spreadsheet tests and the workflow demos. Artifact upload to a package registry is a separate step.

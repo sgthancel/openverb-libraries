@@ -1,0 +1,45 @@
+{
+  "namespace": "openverb.documents",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for inspecting and filling DOCX templates.",
+  "verbs": [
+    {
+      "name": "template.inspect",
+      "category": "documents",
+      "description": "List unique placeholders in the selected DOCX template.",
+      "params": {},
+      "returns": {
+        "placeholders": {
+          "type": "array<string>",
+          "description": "Placeholder keys in document order."
+        }
+      }
+    },
+    {
+      "name": "template.fill",
+      "category": "documents",
+      "description": "Fill placeholders in a new DOCX copy and report keys left unresolved.",
+      "params": {
+        "values": {
+          "type": "object",
+          "description": "Placeholder keys mapped to literal replacement strings.",
+          "required": true
+        }
+      },
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        },
+        "replacements": {
+          "type": "object",
+          "description": "Number of occurrences replaced for each key."
+        },
+        "unresolved": {
+          "type": "array<string>",
+          "description": "Placeholder keys for which no value was supplied."
+        }
+      }
+    }
+  ]
+}
