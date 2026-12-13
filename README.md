@@ -38,4 +38,4 @@ python tools/check_libraries.py --release spreadsheets
 python -m pip wheel --no-deps ./libraries/spreadsheets -w dist
 ```
 
-CI installs the built spreadsheet wheel into a clean environment, runs tests, and runs the demo. Add future libraries to CI when they have runnable implementations. Artifact upload to a package registry is a separate step.
+CI builds and installs the spreadsheet and CAD wheels in clean environments on Windows and Linux. It runs the spreadsheet tests and both demos. Artifact upload to a package registry is a separate step.
