@@ -78,7 +78,9 @@ try {
   assert.equal(await page.getByLabel("Passphrase", { exact: true }).inputValue(), "");
   assert.equal(submitted, false);
   assert.deepEqual(covered, new Set(loadBrowserVerbs().map(({ id }) => id)));
+  assert.deepEqual(runtime.introspect(), loadBrowserVerbs());
   assert.ok(receipts.some(({ verbId, status }) => verbId === "form.fill" && status === "ok"));
+  assert.equal(new Set(receipts.map(({ executionId }) => executionId)).size, receipts.length);
   console.log("Verified packed browser verbs, real form edits, policy denial, and OpenVerb receipts.");
 } finally {
   await browser?.close();

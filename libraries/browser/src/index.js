@@ -48,7 +48,7 @@ export function createBrowserRuntime({ page, origin, policy, onReceipt, onEvent 
     }
   }
 
-  return createRuntime({
+  const config = {
     verbs: loadBrowserVerbs(),
     policy,
     onReceipt,
@@ -73,5 +73,10 @@ export function createBrowserRuntime({ page, origin, policy, onReceipt, onEvent 
         return { label, value: await control.inputValue({ timeout }) };
       }),
     },
-  });
+  };
+  return {
+    introspect: loadBrowserVerbs,
+    // This runtime release accumulates events and reuses an execution ID within an instance.
+    execute: (request) => createRuntime(config).execute(request),
+  };
 }
