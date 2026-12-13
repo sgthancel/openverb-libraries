@@ -1,0 +1,106 @@
+{
+  "namespace": "openverb.calendar",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for Google Calendar availability and event booking.",
+  "verbs": [
+    {
+      "name": "calendar.find_availability",
+      "category": "calendar",
+      "description": "Find non-overlapping slots that are free on the host-selected calendars.",
+      "params": {
+        "start": {
+          "type": "string",
+          "description": "Window start as RFC 3339 with an offset.",
+          "required": true
+        },
+        "end": {
+          "type": "string",
+          "description": "Window end as RFC 3339 with an offset.",
+          "required": true
+        },
+        "duration_minutes": {
+          "type": "number",
+          "description": "Whole minutes per slot.",
+          "required": true
+        }
+      },
+      "returns": {
+        "slots": {
+          "type": "array<object>",
+          "description": "Up to 20 available slots with UTC start and end times."
+        }
+      }
+    },
+    {
+      "name": "event.preview_create",
+      "category": "calendar",
+      "description": "Prepare a timed event for host review.",
+      "params": {
+        "title": {
+          "type": "string",
+          "description": "Event title.",
+          "required": true
+        },
+        "start": {
+          "type": "string",
+          "description": "Event start as RFC 3339 with an offset.",
+          "required": true
+        },
+        "end": {
+          "type": "string",
+          "description": "Event end as RFC 3339 with an offset.",
+          "required": true
+        }
+      },
+      "returns": {
+        "preview_id": {
+          "type": "string",
+          "description": "Session-local preview ID."
+        },
+        "calendar_id": {
+          "type": "string",
+          "description": "Host-selected booking calendar."
+        },
+        "title": {
+          "type": "string",
+          "description": "Event title."
+        },
+        "start": {
+          "type": "string",
+          "description": "Event start in UTC."
+        },
+        "end": {
+          "type": "string",
+          "description": "Event end in UTC."
+        }
+      }
+    },
+    {
+      "name": "event.create",
+      "category": "calendar",
+      "description": "Book an approved preview on the selected calendar.",
+      "params": {
+        "preview_id": {
+          "type": "string",
+          "description": "The preview ID approved by the host.",
+          "required": true
+        }
+      },
+      "requires_confirmation": true,
+      "returns": {
+        "event_id": {
+          "type": "string",
+          "description": "Google Calendar event ID."
+        },
+        "calendar_id": {
+          "type": "string",
+          "description": "Calendar where the event was booked."
+        },
+        "event_url": {
+          "type": "string",
+          "description": "Google Calendar event URL if provided."
+        }
+      }
+    }
+  ]
+}
