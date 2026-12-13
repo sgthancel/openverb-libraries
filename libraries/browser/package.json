@@ -1,0 +1,20 @@
+{
+  "name": "@openverb/browser",
+  "version": "0.1.0",
+  "description": "OpenVerb browser actions for host-selected forms using Playwright.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./verbs.json": "./verbs.json"
+  },
+  "files": ["src", "verbs.json", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {"@openverb/runtime": "2.0.0-beta.3"},
+  "peerDependencies": {"playwright": "^1.66.0"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/browser"
+  },
+  "publishConfig": {"access": "public"}
+}

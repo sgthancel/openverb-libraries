@@ -1,0 +1,35 @@
+name: Check Browser npm package
+
+on:
+  push:
+    paths: ['libraries/browser/**', '.github/workflows/check-browser.yml']
+  pull_request:
+    paths: ['libraries/browser/**', '.github/workflows/check-browser.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-browser:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/browser --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" playwright@1.66.0
+          if [ "$RUNNER_OS" = Linux ]; then
+            npx --no-install playwright install --with-deps chromium
+          else
+            npx --no-install playwright install chromium
+          fi
+          node node_modules/@openverb/browser/examples/demo.js

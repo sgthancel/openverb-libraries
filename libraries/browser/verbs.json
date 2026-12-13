@@ -1,0 +1,133 @@
+[
+  {
+    "id": "tab.navigate",
+    "version": "0.1.0",
+    "summary": "Open a page on the host-selected origin.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/(?![/\\\\])",
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "browser.navigate"
+    ],
+    "visibility": "public",
+    "handler": "browser/tab.navigate"
+  },
+  {
+    "id": "page.find_control",
+    "version": "0.1.0",
+    "summary": "Inspect a form text control by its exact accessible label.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "editable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label",
+        "kind",
+        "visible",
+        "editable"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "browser/page.find_control"
+  },
+  {
+    "id": "form.fill",
+    "version": "0.1.0",
+    "summary": "Fill a form text control for review.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "browser.form.edit"
+    ],
+    "visibility": "public",
+    "handler": "browser/form.fill"
+  }
+]

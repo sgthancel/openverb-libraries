@@ -13,6 +13,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Cloud Drive](libraries/cloud-drive/) | Pilot | Python adapter for Google Drive discovery and reader access |
 | [Presentations](libraries/presentations/) | Pilot | Python adapter for PowerPoint slide and table templates |
 | [Messaging](libraries/messaging/) | Pilot | Python adapter for Slack search and approved thread replies |
+| [Browser](libraries/browser/) | npm pilot | Playwright adapter for OpenVerb browser and form actions |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
