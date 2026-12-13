@@ -1,0 +1,57 @@
+{
+  "namespace": "openverb.pdf",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for filling PDF forms and assembling PDF packets.",
+  "verbs": [
+    {
+      "name": "pdf.inspect_form",
+      "category": "pdf",
+      "description": "List supported text fields and their current values.",
+      "params": {},
+      "returns": {
+        "fields": {
+          "type": "array<object>",
+          "description": "Field names and current text values."
+        }
+      }
+    },
+    {
+      "name": "pdf.fill_form",
+      "category": "pdf",
+      "description": "Fill text fields and write an interactive PDF copy.",
+      "params": {
+        "values": {
+          "type": "object",
+          "description": "Field names mapped to replacement text.",
+          "required": true
+        }
+      },
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        },
+        "fields": {
+          "type": "array<string>",
+          "description": "Names of the fields updated."
+        }
+      }
+    },
+    {
+      "name": "pdf.merge",
+      "category": "pdf",
+      "description": "Append the host-selected supporting PDFs in order.",
+      "params": {},
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        },
+        "page_count": {
+          "type": "number",
+          "description": "Number of pages in the compiled packet."
+        }
+      }
+    }
+  ]
+}

@@ -7,6 +7,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Spreadsheets](libraries/spreadsheets/) | Pilot | Python adapter for local XLSX workbooks |
 | [CAD](libraries/cad/) | Pilot | Python adapter for local DXF drawings |
 | [Documents](libraries/documents/) | Pilot | Python adapter for local DOCX templates |
+| [PDF](libraries/pdf/) | Pilot | Python adapter for local PDF forms and packets |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
