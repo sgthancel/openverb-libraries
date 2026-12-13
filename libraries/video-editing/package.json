@@ -1,0 +1,29 @@
+{
+  "name": "@openverb/video-editing",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for trimming, sequencing, captioning, and exporting local footage.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./verbs.json": "./verbs.json"
+  },
+  "files": [
+    "src",
+    "verbs.json",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@openverb/runtime": "2.0.0-beta.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/video-editing"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

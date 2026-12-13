@@ -1,0 +1,192 @@
+[
+  {
+    "id": "timeline.inspect",
+    "version": "0.1.0",
+    "summary": "List clip order, source ranges, and captions.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "clips": {
+          "type": "array"
+        },
+        "captions": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "clips",
+        "captions"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "video-editing/timeline.inspect"
+  },
+  {
+    "id": "clip.trim",
+    "version": "0.1.0",
+    "summary": "Set a clip's source interval.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "clip": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "clip"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "timeline.edit"
+    ],
+    "visibility": "public",
+    "handler": "video-editing/clip.trim"
+  },
+  {
+    "id": "clip.move",
+    "version": "0.1.0",
+    "summary": "Move a clip to a zero-based position.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "index": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "index"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "clips": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "clips"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "timeline.edit"
+    ],
+    "visibility": "public",
+    "handler": "video-editing/clip.move"
+  },
+  {
+    "id": "caption.add",
+    "version": "0.1.0",
+    "summary": "Add a plain-text caption on the sequence timeline.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "caption": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "caption"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "timeline.edit"
+    ],
+    "visibility": "public",
+    "handler": "video-editing/caption.add"
+  },
+  {
+    "id": "sequence.export",
+    "version": "0.1.0",
+    "summary": "Export an MP4 to the host-selected destination.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "number"
+        },
+        "captionCount": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "format",
+        "duration",
+        "captionCount"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "file.write"
+    ],
+    "visibility": "public",
+    "handler": "video-editing/sequence.export"
+  }
+]

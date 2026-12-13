@@ -1,0 +1,175 @@
+[
+  {
+    "id": "scene.list_objects",
+    "version": "0.1.0",
+    "summary": "List the nodes of the loaded GLB and their local transforms.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "objects": {
+          "type": "array"
+        },
+        "materials": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "objects",
+        "materials"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "3d/scene.list_objects"
+  },
+  {
+    "id": "object.set_transform",
+    "version": "0.1.0",
+    "summary": "Set the local translation, rotation quaternion, and scale of a node.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "type": "integer"
+        },
+        "translation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "object",
+        "translation",
+        "rotation",
+        "scale"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "object"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "scene.edit"
+    ],
+    "visibility": "public",
+    "handler": "3d/object.set_transform"
+  },
+  {
+    "id": "material.assign",
+    "version": "0.1.0",
+    "summary": "Assign an existing material to a single mesh primitive on a node.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "type": "integer"
+        },
+        "primitive": {
+          "type": "integer"
+        },
+        "material": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "object",
+        "primitive",
+        "material"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "object": {
+          "type": "number"
+        },
+        "primitive": {
+          "type": "number"
+        },
+        "material": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "object",
+        "primitive",
+        "material"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "scene.edit"
+    ],
+    "visibility": "public",
+    "handler": "3d/material.assign"
+  },
+  {
+    "id": "scene.export",
+    "version": "0.1.0",
+    "summary": "Export a GLB copy and list the edited node indices.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string"
+        },
+        "changedObjects": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "changedObjects"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "file.write"
+    ],
+    "visibility": "public",
+    "handler": "3d/scene.export"
+  }
+]

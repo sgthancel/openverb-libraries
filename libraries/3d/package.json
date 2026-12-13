@@ -1,0 +1,30 @@
+{
+  "name": "@openverb/3d",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for inspecting and editing glTF binary scenes.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./verbs.json": "./verbs.json"
+  },
+  "files": [
+    "src",
+    "verbs.json",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@openverb/runtime": "2.0.0-beta.3",
+    "@gltf-transform/core": "4.5.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/3d"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
