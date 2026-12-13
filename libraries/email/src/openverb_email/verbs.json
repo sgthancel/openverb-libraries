@@ -1,0 +1,97 @@
+{
+  "namespace": "openverb.email",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for reading Gmail threads and creating reply drafts.",
+  "verbs": [
+    {
+      "name": "thread.search",
+      "category": "email",
+      "description": "Search Gmail threads using Gmail query syntax.",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "Gmail search query.",
+          "required": true
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum threads on this page, from 1 through 100.",
+          "required": false
+        },
+        "page_token": {
+          "type": "string",
+          "description": "Continuation token from a previous search.",
+          "required": false
+        }
+      },
+      "returns": {
+        "threads": {
+          "type": "array<object>",
+          "description": "Thread IDs and snippets."
+        },
+        "next_page_token": {
+          "type": "string",
+          "description": "Continuation token, or an empty string on the last page."
+        }
+      }
+    },
+    {
+      "name": "thread.read",
+      "category": "email",
+      "description": "Read the messages and inline plain text in a Gmail thread.",
+      "params": {
+        "thread_id": {
+          "type": "string",
+          "description": "A Gmail thread ID.",
+          "required": true
+        }
+      },
+      "returns": {
+        "thread_id": {
+          "type": "string",
+          "description": "Gmail thread ID."
+        },
+        "messages": {
+          "type": "array<object>",
+          "description": "Message IDs, headers, plain text, and snippets."
+        }
+      }
+    },
+    {
+      "name": "draft.create_reply",
+      "category": "email",
+      "description": "Create a Gmail reply draft for one message in a thread.",
+      "params": {
+        "thread_id": {
+          "type": "string",
+          "description": "Gmail thread ID.",
+          "required": true
+        },
+        "message_id": {
+          "type": "string",
+          "description": "Gmail ID of the message being answered.",
+          "required": true
+        },
+        "body": {
+          "type": "string",
+          "description": "Plain-text reply body.",
+          "required": true
+        }
+      },
+      "returns": {
+        "draft_id": {
+          "type": "string",
+          "description": "Gmail draft ID."
+        },
+        "thread_id": {
+          "type": "string",
+          "description": "Thread selected for the draft."
+        },
+        "recipient": {
+          "type": "string",
+          "description": "Email address used in the draft."
+        }
+      }
+    }
+  ]
+}
