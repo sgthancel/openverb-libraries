@@ -1,0 +1,77 @@
+{
+  "namespace": "openverb.databases",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for inspecting and querying local SQLite databases.",
+  "verbs": [
+    {
+      "name": "schema.inspect",
+      "category": "databases",
+      "description": "List tables and views in the selected SQLite database.",
+      "params": {},
+      "returns": {
+        "tables": {
+          "type": "array<object>",
+          "description": "Table and view names and types."
+        }
+      }
+    },
+    {
+      "name": "table.describe",
+      "category": "databases",
+      "description": "Describe columns of a selected table or view.",
+      "params": {
+        "name": {
+          "type": "string",
+          "description": "Table or view name.",
+          "required": true
+        }
+      },
+      "returns": {
+        "name": {
+          "type": "string",
+          "description": "SQLite object name."
+        },
+        "columns": {
+          "type": "array<object>",
+          "description": "Column names, declared types, nullability flags, and primary-key positions."
+        }
+      }
+    },
+    {
+      "name": "query.execute",
+      "category": "databases",
+      "description": "Run one bounded, read-only, parameterized SQLite query.",
+      "params": {
+        "sql": {
+          "type": "string",
+          "description": "A single read-only query.",
+          "required": true
+        },
+        "parameters": {
+          "type": "array",
+          "description": "Optional positional parameters for SQLite question-mark placeholders.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Optional maximum result rows, from 1 to 1000.",
+          "required": false
+        }
+      },
+      "returns": {
+        "columns": {
+          "type": "array<string>",
+          "description": "Column labels in result order."
+        },
+        "rows": {
+          "type": "array<array>",
+          "description": "JSON-compatible rows in column order."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether the result limit omitted additional rows."
+        }
+      }
+    }
+  ]
+}
