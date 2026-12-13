@@ -10,6 +10,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [PDF](libraries/pdf/) | Pilot | Python adapter for local PDF forms and packets |
 | [Email](libraries/email/) | Pilot | Python adapter for Gmail threads and reply drafts |
 | [Calendar](libraries/calendar/) | Pilot | Python adapter for Google Calendar availability and booking |
+| [Cloud Drive](libraries/cloud-drive/) | Pilot | Python adapter for Google Drive discovery and reader access |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 

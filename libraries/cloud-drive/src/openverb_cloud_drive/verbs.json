@@ -1,0 +1,145 @@
+{
+  "namespace": "openverb.cloud_drive",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for finding and sharing Google Drive files.",
+  "verbs": [
+    {
+      "name": "file.search",
+      "category": "cloud_drive",
+      "description": "Find non-trashed Drive files by name.",
+      "params": {
+        "name": {
+          "type": "string",
+          "description": "Name prefix to search for in Google Drive.",
+          "required": true
+        },
+        "page_token": {
+          "type": "string",
+          "description": "Optional continuation token.",
+          "required": false
+        }
+      },
+      "returns": {
+        "files": {
+          "type": "array<object>",
+          "description": "Matching file metadata."
+        },
+        "next_page_token": {
+          "type": "string",
+          "description": "Continuation token, or an empty string."
+        }
+      }
+    },
+    {
+      "name": "folder.list_items",
+      "category": "cloud_drive",
+      "description": "List direct children of a Drive folder.",
+      "params": {
+        "folder_id": {
+          "type": "string",
+          "description": "Google Drive folder ID, or root.",
+          "required": true
+        },
+        "page_token": {
+          "type": "string",
+          "description": "Optional continuation token.",
+          "required": false
+        }
+      },
+      "returns": {
+        "files": {
+          "type": "array<object>",
+          "description": "Child file metadata."
+        },
+        "next_page_token": {
+          "type": "string",
+          "description": "Continuation token, or an empty string."
+        }
+      }
+    },
+    {
+      "name": "file.get_version",
+      "category": "cloud_drive",
+      "description": "Get the current Drive version and metadata for a file.",
+      "params": {
+        "file_id": {
+          "type": "string",
+          "description": "Google Drive file ID.",
+          "required": true
+        }
+      },
+      "returns": {
+        "file": {
+          "type": "object",
+          "description": "File metadata, including its opaque Drive version."
+        }
+      }
+    },
+    {
+      "name": "share.preview_link",
+      "category": "cloud_drive",
+      "description": "Preview single-recipient reader access to a Drive file.",
+      "params": {
+        "file_id": {
+          "type": "string",
+          "description": "Google Drive file ID.",
+          "required": true
+        },
+        "recipient": {
+          "type": "string",
+          "description": "Email address of the proposed reader.",
+          "required": true
+        }
+      },
+      "returns": {
+        "preview_id": {
+          "type": "string",
+          "description": "Session-local preview ID."
+        },
+        "file": {
+          "type": "object",
+          "description": "Current file metadata and version."
+        },
+        "recipient": {
+          "type": "string",
+          "description": "Email address to grant access."
+        },
+        "role": {
+          "type": "string",
+          "description": "The proposed Drive role, reader."
+        }
+      }
+    },
+    {
+      "name": "share.create_link",
+      "category": "cloud_drive",
+      "description": "Grant the approved recipient reader access and return the existing file URL.",
+      "params": {
+        "preview_id": {
+          "type": "string",
+          "description": "Host-approved preview ID.",
+          "required": true
+        }
+      },
+      "requires_confirmation": true,
+      "returns": {
+        "file_id": {
+          "type": "string",
+          "description": "Google Drive file ID."
+        },
+        "recipient": {
+          "type": "string",
+          "description": "Email address of the reader."
+        },
+        "permission_id": {
+          "type": "string",
+          "description": "Drive reader permission ID."
+        },
+        "url": {
+          "type": "string",
+          "description": "File URL."
+        }
+      }
+    }
+  ]
+}
