@@ -1,0 +1,57 @@
+{
+  "namespace": "openverb.presentations",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for inspecting and filling PowerPoint templates.",
+  "verbs": [
+    {
+      "name": "slide.list",
+      "category": "presentations",
+      "description": "List slides in presentation order.",
+      "params": {},
+      "returns": {
+        "slides": {
+          "type": "array<object>",
+          "description": "Slide IDs, one-based positions, and titles."
+        }
+      }
+    },
+    {
+      "name": "deck.inspect_template",
+      "category": "presentations",
+      "description": "List placeholder keys used in the presentation template.",
+      "params": {},
+      "returns": {
+        "placeholders": {
+          "type": "array<string>",
+          "description": "Unique keys in slide order."
+        }
+      }
+    },
+    {
+      "name": "deck.fill_template",
+      "category": "presentations",
+      "description": "Fill a PowerPoint template and save it as a new deck.",
+      "params": {
+        "values": {
+          "type": "object",
+          "description": "Placeholder keys mapped to text or finite numbers.",
+          "required": true
+        }
+      },
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        },
+        "replacements": {
+          "type": "object",
+          "description": "Replacement count per key."
+        },
+        "unresolved": {
+          "type": "array<string>",
+          "description": "Placeholder keys without supplied values."
+        }
+      }
+    }
+  ]
+}
