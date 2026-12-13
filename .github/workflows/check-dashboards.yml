@@ -1,0 +1,30 @@
+name: Check Dashboards npm package
+
+on:
+  push:
+    paths: ['libraries/dashboards/**', '.github/workflows/check-dashboards.yml']
+  pull_request:
+    paths: ['libraries/dashboards/**', '.github/workflows/check-dashboards.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-dashboards:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/dashboards --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball"
+          node node_modules/@openverb/dashboards/examples/demo.js

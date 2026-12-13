@@ -1,0 +1,19 @@
+{
+  "name": "@openverb/dashboards",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for dashboard views, filters, chart data, and CSV export.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./verbs.json": "./verbs.json"
+  },
+  "files": ["src", "verbs.json", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {"@openverb/runtime": "2.0.0-beta.3"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/dashboards"
+  },
+  "publishConfig": {"access": "public"}
+}

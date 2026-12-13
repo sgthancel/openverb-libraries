@@ -1,0 +1,297 @@
+[
+  {
+    "id": "dashboard.list_views",
+    "version": "0.1.0",
+    "summary": "List dashboard views and their charts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "view_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "title": {
+                "type": "string"
+              },
+              "charts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "chart_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "chart_id",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "view_id",
+              "title",
+              "charts"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "views"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "dashboards/dashboard.list_views"
+  },
+  {
+    "id": "filter.set",
+    "version": "0.1.0",
+    "summary": "Set or clear a filter in the selected dashboard view.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "view_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "view_id",
+        "field",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "view_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "field",
+              "values"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "view_id",
+        "filters"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [
+      "dashboard.filter.edit"
+    ],
+    "visibility": "public",
+    "handler": "dashboards/filter.set"
+  },
+  {
+    "id": "chart.inspect",
+    "version": "0.1.0",
+    "summary": "Read the grouped chart data for the selected view and filters.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "view_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "chart_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "view_id",
+        "chart_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "view_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "chart_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "matched_rows": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "view_id",
+        "chart_id",
+        "columns",
+        "rows",
+        "matched_rows"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "dashboards/chart.inspect"
+  },
+  {
+    "id": "view.export",
+    "version": "0.1.0",
+    "summary": "Export the selected filtered chart data as CSV text.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "view_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "chart_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "view_id",
+        "chart_id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "content_type": {
+          "const": "text/csv"
+        },
+        "csv": {
+          "type": "string"
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "content_type",
+        "csv",
+        "row_count"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "dashboards/view.export"
+  }
+]

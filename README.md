@@ -16,6 +16,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Browser](libraries/browser/) | npm pilot | Playwright adapter for OpenVerb browser and form actions |
 | [Desktop Windows](libraries/desktop-windows/) | Pilot | Python adapter for native Win32 window management |
 | [Databases](libraries/databases/) | Pilot | Python adapter for read-only SQLite inspection and queries |
+| [Dashboards](libraries/dashboards/) | npm pilot | In-memory views, filters, chart data, and CSV export |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
