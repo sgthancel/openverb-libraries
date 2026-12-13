@@ -1,0 +1,64 @@
+{
+  "namespace": "openverb.knowledge_base",
+  "version": "0.1.0",
+  "description": "Discover and read articles from a host-supplied knowledge base.",
+  "verbs": [
+    {
+      "name": "article.search",
+      "category": "knowledge_base",
+      "description": "Find articles by case-insensitive text or tags.",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "Text to match as a substring.",
+          "required": true
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum matches, from 1 to 100.",
+          "required": false
+        }
+      },
+      "returns": {
+        "articles": {
+          "type": "array<object>",
+          "description": "Article summaries without body text."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether additional matches exist."
+        }
+      }
+    },
+    {
+      "name": "article.read",
+      "category": "knowledge_base",
+      "description": "Read an article by its stable ID.",
+      "params": {
+        "id": {
+          "type": "string",
+          "description": "An article ID returned by discovery.",
+          "required": true
+        }
+      },
+      "returns": {
+        "article": {
+          "type": "object",
+          "description": "Article ID, title, text, and tags."
+        }
+      }
+    },
+    {
+      "name": "collection.list_tags",
+      "category": "knowledge_base",
+      "description": "List available tags and their article counts.",
+      "params": {},
+      "returns": {
+        "tags": {
+          "type": "array<object>",
+          "description": "Tag names and matching article counts."
+        }
+      }
+    }
+  ]
+}
