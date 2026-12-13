@@ -14,6 +14,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Presentations](libraries/presentations/) | Pilot | Python adapter for PowerPoint slide and table templates |
 | [Messaging](libraries/messaging/) | Pilot | Python adapter for Slack search and approved thread replies |
 | [Browser](libraries/browser/) | npm pilot | Playwright adapter for OpenVerb browser and form actions |
+| [Desktop Windows](libraries/desktop-windows/) | Pilot | Python adapter for native Win32 window management |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 

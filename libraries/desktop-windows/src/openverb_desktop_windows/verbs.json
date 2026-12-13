@@ -1,0 +1,79 @@
+{
+  "namespace": "openverb.desktop_windows",
+  "version": "0.1.0",
+  "description": "OpenVerb actions for listing, focusing, and arranging Windows desktop windows.",
+  "verbs": [
+    {
+      "name": "window.list",
+      "category": "desktop-windows",
+      "description": "List visible titled windows on the current Windows desktop.",
+      "params": {},
+      "returns": {
+        "windows": {
+          "type": "array<object>",
+          "description": "Session window IDs, titles, process IDs, bounds, and states."
+        }
+      }
+    },
+    {
+      "name": "window.focus",
+      "category": "desktop-windows",
+      "description": "Ask Windows to activate a listed window.",
+      "params": {
+        "window_id": {
+          "type": "string",
+          "description": "A session window ID from window.list.",
+          "required": true
+        }
+      },
+      "returns": {
+        "window_id": {
+          "type": "string",
+          "description": "The focused window ID."
+        }
+      }
+    },
+    {
+      "name": "window.arrange",
+      "category": "desktop-windows",
+      "description": "Move and resize a listed normal window.",
+      "params": {
+        "window_id": {
+          "type": "string",
+          "description": "A session window ID from window.list.",
+          "required": true
+        },
+        "x": {
+          "type": "number",
+          "description": "Integer screen X coordinate.",
+          "required": true
+        },
+        "y": {
+          "type": "number",
+          "description": "Integer screen Y coordinate.",
+          "required": true
+        },
+        "width": {
+          "type": "number",
+          "description": "Positive integer window width.",
+          "required": true
+        },
+        "height": {
+          "type": "number",
+          "description": "Positive integer window height.",
+          "required": true
+        }
+      },
+      "returns": {
+        "window_id": {
+          "type": "string",
+          "description": "The arranged window ID."
+        },
+        "bounds": {
+          "type": "object",
+          "description": "Actual Win32 bounds after the move."
+        }
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Check shared library conventions before building a package."""
+"""Check Python library conventions before building a wheel."""
 
 import argparse
 import json
@@ -38,16 +38,15 @@ def check(library, release):
 
 
 def main():
+    libraries = sorted(p for p in (ROOT / "libraries").iterdir() if (p / "pyproject.toml").is_file())
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release", choices=sorted(p.name for p in (ROOT / "libraries").iterdir()))
+    parser.add_argument("--release", choices=[p.name for p in libraries])
     args = parser.parse_args()
-    libraries = sorted((ROOT / "libraries").iterdir())
     for library in libraries:
-        if library.is_dir():
-            try:
-                check(library, release=library.name == args.release)
-            except (KeyError, TypeError, ValueError) as exc:
-                parser.exit(1, f"{library.name}: {exc}\n")
+        try:
+            check(library, release=library.name == args.release)
+        except (KeyError, TypeError, ValueError) as exc:
+            parser.exit(1, f"{library.name}: {exc}\n")
 
 
 if __name__ == "__main__":
