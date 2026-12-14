@@ -42,6 +42,8 @@ python libraries/spreadsheets/examples/demo.py
 python -m unittest discover -s libraries/spreadsheets/tests -v
 ```
 
+See the [document packet example](examples/document-packets/) for a workflow that combines the published Documents and PDF adapters.
+
 ## Add a library
 
 ```sh
