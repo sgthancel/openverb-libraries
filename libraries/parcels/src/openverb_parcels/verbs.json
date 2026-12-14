@@ -1,0 +1,73 @@
+{
+  "namespace": "openverb.parcels",
+  "version": "0.1.0",
+  "description": "Look up and compare assessor parcel polygons from a local MassGIS export.",
+  "verbs": [
+    {
+      "name": "parcel.lookup",
+      "category": "parcels",
+      "description": "Look up an assessor parcel by town ID and exact map parcel ID.",
+      "params": {
+        "town_id": {
+          "type": "number",
+          "description": "Numeric MassGIS municipality ID.",
+          "required": true
+        },
+        "map_par_id": {
+          "type": "string",
+          "description": "Exact MAP_PAR_ID from the assessor map.",
+          "required": true
+        }
+      },
+      "returns": {
+        "parcel": {
+          "type": "object",
+          "description": "Selected parcel identifiers and geometry."
+        },
+        "source": {
+          "type": "object",
+          "description": "Dataset name, vintage, and coordinate system."
+        }
+      }
+    },
+    {
+      "name": "parcel.find_adjoining",
+      "category": "parcels",
+      "description": "Classify geometries intersecting the selected parcel.",
+      "params": {
+        "town_id": {
+          "type": "number",
+          "description": "Numeric MassGIS municipality ID.",
+          "required": true
+        },
+        "map_par_id": {
+          "type": "string",
+          "description": "Exact MAP_PAR_ID from the assessor map.",
+          "required": true
+        }
+      },
+      "returns": {
+        "parcel": {
+          "type": "object",
+          "description": "Selected parcel identifiers and geometry."
+        },
+        "shared_boundary": {
+          "type": "array<object>",
+          "description": "Parcels sharing a boundary segment."
+        },
+        "point_only": {
+          "type": "array<object>",
+          "description": "Parcels touching at points only."
+        },
+        "overlaps": {
+          "type": "array<object>",
+          "description": "Intersecting parcel interiors requiring review."
+        },
+        "source": {
+          "type": "object",
+          "description": "Dataset name, vintage, and coordinate system."
+        }
+      }
+    }
+  ]
+}
