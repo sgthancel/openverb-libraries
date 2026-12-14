@@ -1,0 +1,38 @@
+{
+  "namespace": "openverb.qti",
+  "version": "0.1.0",
+  "description": "Export quizzes in a portable QTI 1.2 package.",
+  "verbs": [
+    {
+      "name": "quiz.export_qti",
+      "category": "qti",
+      "description": "Export a plain-text single-answer quiz to a host-selected ZIP.",
+      "params": {
+        "title": {
+          "type": "string",
+          "description": "Quiz title.",
+          "required": true
+        },
+        "questions": {
+          "type": "array<object>",
+          "description": "Questions with prompt, choices, and zero-based correct_index.",
+          "required": true
+        }
+      },
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        },
+        "format": {
+          "type": "string",
+          "description": "QTI format identifier."
+        },
+        "question_count": {
+          "type": "number",
+          "description": "Number of exported questions."
+        }
+      }
+    }
+  ]
+}
