@@ -1,0 +1,30 @@
+name: Check Workspace Patches npm package
+
+on:
+  push:
+    paths: ['libraries/workspace-patches/**', '.github/workflows/check-workspace-patches.yml']
+  pull_request:
+    paths: ['libraries/workspace-patches/**', '.github/workflows/check-workspace-patches.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-workspace-patches:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/workspace-patches --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball"
+          node node_modules/@openverb/workspace-patches/examples/demo.js
