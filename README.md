@@ -25,7 +25,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Video Editing](libraries/video-editing/) | npm pilot | FFmpeg adapter for footage trimming, ordering, captioning, and MP4 export |
 | [3D](libraries/3d/) | npm pilot | GLB scene inspection, transforms, material assignment, and export |
 | [Workspace Patches](libraries/workspace-patches/) | npm pilot | Reviewed local file moves and undo |
-| [Parcels](libraries/parcels/) | Pilot | Massachusetts assessor parcel lookup and adjacency |
+| [Parcels](libraries/parcels/) | Pilot | GeoJSON parcel lookup and adjacency, with a MassGIS preset |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 

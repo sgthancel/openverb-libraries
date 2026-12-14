@@ -7,7 +7,8 @@ from tempfile import TemporaryDirectory
 from shapely.geometry import MultiPolygon, box, mapping
 
 from openverb_parcels import load_manifest
-from openverb_parcels.massgis import ParcelSession
+from openverb_parcels.geojson import ParcelSession
+from openverb_parcels.massgis import open_massgis
 
 
 def feature(loc_id, geometry, town=1, map_id=None, kind="TAX"):
@@ -30,28 +31,35 @@ def main():
     with TemporaryDirectory() as directory:
         source = Path(directory) / "taxpar.geojson"
         source.write_text(json.dumps({"type": "FeatureCollection", "features": features}), encoding="utf-8")
-        session = ParcelSession(source, vintage="synthetic fixture")
-
-        def call(verb, map_id="subject", town=1):
-            return session.execute({"verb": verb, "params": {"town_id": town, "map_par_id": map_id}})
-
+        massgis = open_massgis(source, vintage="synthetic fixture")
+        for row in features:
+            row["id"] = row["properties"]["LOC_ID"]
+            row["properties"] = {"lot_number": row["id"]}
+        source.write_text(json.dumps({"type": "FeatureCollection", "features": features[:-2]}), encoding="utf-8")
+        generic = ParcelSession(source, dataset="Generic parcels", vintage="synthetic fixture",
+                                id_field="lot_number", include_feature=lambda row: row["id"] != "ignored")
+        feature_ids = ParcelSession(source, dataset="Feature IDs", vintage="synthetic fixture")
         contract = {verb["name"]: set(verb["returns"]) for verb in load_manifest()["verbs"]}
-        expected = {"dataset": "MassGIS Property Tax Parcels", "vintage": "synthetic fixture",
-                    "crs": "OGC:CRS84"}
-        for verb, fields in contract.items():
-            response = call(verb)
-            assert response["status"] == "success" and response["verb"] == verb, response
-            data = response["data"]
-            assert set(data) == fields and data["source"] == expected
-            assert data["parcel"]["geometry"]["type"] == "MultiPolygon"
-        neighbors = call("parcel.find_adjoining")["data"]
-        for group, match in (("shared_boundary", "edge"), ("point_only", "corner"), ("overlaps", "overlap")):
-            assert [entry["loc_id"] for entry in neighbors[group]] == [match]
-        assert call("parcel.lookup", town=2)["data"]["parcel"]["loc_id"] == "edge"
-        for map_id in ("duplicate", "missing"):
-            assert call("parcel.lookup", map_id)["status"] == "error"
-        assert call("parcel.lookup", town=1.5)["status"] == "error"
-    print("Verified municipality lookup, ambiguity, provenance, and multipart parcel adjacency.")
+        for session, dataset in ((massgis, "MassGIS Property Tax Parcels"),
+                                 (generic, "Generic parcels"), (feature_ids, "Feature IDs")):
+            def call(verb, parcel_id="subject"):
+                return session.execute({"verb": verb, "params": {"parcel_id": parcel_id}})
+
+            expected = {"dataset": dataset, "vintage": "synthetic fixture", "crs": "OGC:CRS84"}
+            for verb, fields in contract.items():
+                response = call(verb)
+                assert response["status"] == "success" and response["verb"] == verb, response
+                data = response["data"]
+                assert set(data) == fields and data["source"] == expected
+                assert data["parcel"]["geometry"]["type"] == "MultiPolygon"
+                assert data["parcel"]["parcel_id"] == "subject"
+            neighbors = call("parcel.find_adjoining")["data"]
+            assert [row["parcel_id"] for row in neighbors["point_only"]] == ["corner"]
+            assert [row["parcel_id"] for row in neighbors["overlaps"]] == ["overlap"]
+            expected_edges = ["edge", "ignored"] if session is feature_ids else ["edge"]
+            assert [row["parcel_id"] for row in neighbors["shared_boundary"]] == expected_edges
+            assert call("parcel.lookup", "missing")["status"] == "error"
+    print("Verified generic and MassGIS adapters with the same lookup and adjacency verbs.")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "openverb-parcels"
 version = "0.1.0"
-description = "OpenVerb actions for finding and comparing assessor parcel polygons"
+description = "OpenVerb actions for finding and comparing parcel polygons in GeoJSON"
 requires-python = ">=3.11"
 readme = "README.md"
 dependencies = ["openverb>=0.1,<0.2", "shapely>=2.0,<3"]

@@ -1,21 +1,16 @@
 {
   "namespace": "openverb.parcels",
   "version": "0.1.0",
-  "description": "Look up and compare assessor parcel polygons from a local MassGIS export.",
+  "description": "Look up and compare parcel polygons in a host-selected dataset.",
   "verbs": [
     {
       "name": "parcel.lookup",
       "category": "parcels",
-      "description": "Look up an assessor parcel by town ID and exact map parcel ID.",
+      "description": "Look up a parcel by its exact dataset-scoped identifier.",
       "params": {
-        "town_id": {
-          "type": "number",
-          "description": "Numeric MassGIS municipality ID.",
-          "required": true
-        },
-        "map_par_id": {
+        "parcel_id": {
           "type": "string",
-          "description": "Exact MAP_PAR_ID from the assessor map.",
+          "description": "Exact parcel identifier in the selected dataset.",
           "required": true
         }
       },
@@ -35,14 +30,9 @@
       "category": "parcels",
       "description": "Classify geometries intersecting the selected parcel.",
       "params": {
-        "town_id": {
-          "type": "number",
-          "description": "Numeric MassGIS municipality ID.",
-          "required": true
-        },
-        "map_par_id": {
+        "parcel_id": {
           "type": "string",
-          "description": "Exact MAP_PAR_ID from the assessor map.",
+          "description": "Exact parcel identifier in the selected dataset.",
           "required": true
         }
       },
