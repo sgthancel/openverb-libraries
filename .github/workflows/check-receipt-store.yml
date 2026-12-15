@@ -1,0 +1,32 @@
+name: Check OpenVerb Receipt Store
+
+on:
+  push:
+    paths: ['libraries/receipt-store/**', '.github/workflows/check-receipt-store.yml']
+  pull_request:
+    paths: ['libraries/receipt-store/**', '.github/workflows/check-receipt-store.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  packed-receipt-store:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Run the installed package with the published OpenVerb MCP bridge
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/receipt-store --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" \
+            @openverb/mcp@0.1.0 @openverb/runtime@2.0.0-beta.3 @modelcontextprotocol/sdk@1.32.2
+          node node_modules/@openverb/receipt-store/examples/demo.mjs

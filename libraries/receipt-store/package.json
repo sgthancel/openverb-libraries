@@ -1,0 +1,24 @@
+{
+  "name": "@openverb/receipt-store",
+  "version": "0.1.0",
+  "description": "Persist and query OpenVerb execution receipts in SQLite.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "examples"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/receipt-store"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
