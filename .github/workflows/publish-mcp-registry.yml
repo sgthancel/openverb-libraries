@@ -29,9 +29,24 @@ jobs:
           node-version: '22'
       - name: Verify the public npm release
         run: |
-          version=$(node -p "require('./libraries/mcp/package.json').version")
+          tarball=$(node --input-type=module <<'JS'
+          import { readFileSync } from "node:fs";
+          const { name, version } = JSON.parse(readFileSync("libraries/mcp/package.json", "utf8"));
+          const registry = "https://registry.npmjs.org";
+          const response = await fetch(`${registry}/${encodeURIComponent(name)}/${encodeURIComponent(version)}`, {
+            signal: AbortSignal.timeout(15000),
+          });
+          if (!response.ok) throw new Error(`npm release metadata returned ${response.status}`);
+          const release = await response.json();
+          const tarball = `${registry}/${name}/-/${name.split("/").at(-1)}-${version}.tgz`;
+          if (release.name !== name || release.version !== version || release.dist?.tarball !== tarball) {
+            throw new Error("Unexpected npm release metadata");
+          }
+          console.log(tarball);
+          JS
+          )
           cd "$RUNNER_TEMP"
-          npm install --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund "@openverb/mcp@$version"
+          npm install --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund "$tarball?verify=$GITHUB_RUN_ID"
           cmp node_modules/@openverb/mcp/server.json "$GITHUB_WORKSPACE/libraries/mcp/server.json"
           node node_modules/@openverb/mcp/examples/demo.mjs
 
