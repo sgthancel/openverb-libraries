@@ -1,0 +1,29 @@
+{
+  "name": "@openverb/preview-report",
+  "version": "0.1.0",
+  "description": "Render host-selected preview evidence as an offline HTML report or issue draft.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./verbs.json": "./verbs.json"
+  },
+  "files": [
+    "src",
+    "verbs.json",
+    "examples"
+  ],
+  "dependencies": {
+    "@openverb/runtime": "2.0.0-beta.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/preview-report"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

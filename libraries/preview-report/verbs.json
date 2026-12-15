@@ -1,0 +1,62 @@
+[
+  {
+    "id": "report.export_html",
+    "version": "0.1.0",
+    "summary": "Render an offline HTML report with the host-selected evidence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "html"
+        },
+        "html": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "html"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "preview-report/report.export_html"
+  },
+  {
+    "id": "report.draft_issue",
+    "version": "0.1.0",
+    "summary": "Return the report title and plain-text issue draft.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "effects": [],
+    "visibility": "public",
+    "handler": "preview-report/report.draft_issue"
+  }
+]

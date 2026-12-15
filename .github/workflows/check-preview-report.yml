@@ -1,0 +1,31 @@
+name: Check OpenVerb Preview Report
+
+on:
+  push:
+    paths: ['libraries/preview-report/**', '.github/workflows/check-preview-report.yml']
+  pull_request:
+    paths: ['libraries/preview-report/**', '.github/workflows/check-preview-report.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  packed-preview-report:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed report package
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/preview-report --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball"
+          node node_modules/@openverb/preview-report/examples/demo.mjs
