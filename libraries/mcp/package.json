@@ -1,0 +1,33 @@
+{
+  "name": "@openverb/mcp",
+  "version": "0.1.0",
+  "mcpName": "io.github.sgthancel/openverb",
+  "description": "Expose host-approved OpenVerb actions to MCP clients over stdio.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "openverb-mcp": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "examples",
+    "server.json"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@openverb/runtime": "2.0.0-beta.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

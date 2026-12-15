@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sgthancel/openverb",
+  "title": "OpenVerb",
+  "description": "Connect MCP clients to host-selected OpenVerb actions with their existing policy and receipts.",
+  "repository": {
+    "url": "https://github.com/sgthancel/openverb-libraries",
+    "source": "github",
+    "subfolder": "libraries/mcp"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@openverb/mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

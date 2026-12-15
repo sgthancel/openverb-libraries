@@ -1,0 +1,31 @@
+name: Check OpenVerb MCP server
+
+on:
+  push:
+    paths: ['libraries/mcp/**', '.github/workflows/check-mcp.yml']
+  pull_request:
+    paths: ['libraries/mcp/**', '.github/workflows/check-mcp.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  installed-server:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check packed server over stdio
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/mcp --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball"
+          node node_modules/@openverb/mcp/examples/demo.mjs

@@ -1,0 +1,64 @@
+name: Register OpenVerb MCP
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish this release to the official MCP Registry
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: openverb-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the public npm release
+        run: |
+          version=$(node -p "require('./libraries/mcp/package.json').version")
+          cd "$RUNNER_TEMP"
+          npm install --registry=https://registry.npmjs.org --ignore-scripts --no-audit --no-fund "@openverb/mcp@$version"
+          cmp node_modules/@openverb/mcp/server.json "$GITHUB_WORKSPACE/libraries/mcp/server.json"
+          node node_modules/@openverb/mcp/examples/demo.mjs
+
+  register:
+    if: inputs.publish
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: libraries/mcp
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Download pinned publisher
+        run: |
+          curl --fail --location --silent --show-error \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.31/mcp-publisher_linux_amd64.tar.gz \
+            -o "$RUNNER_TEMP/mcp-publisher.tar.gz"
+          echo "ad97f2a32da996c6844e8c3d2b93973a6b1970cb5353cf902c94f7283877c88f  $RUNNER_TEMP/mcp-publisher.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Validate registry manifest
+        run: '"$RUNNER_TEMP/mcp-publisher" validate server.json'
+      - name: Authenticate with GitHub OIDC
+        run: '"$RUNNER_TEMP/mcp-publisher" login github-oidc'
+      - name: Publish registry entry
+        run: '"$RUNNER_TEMP/mcp-publisher" publish'
