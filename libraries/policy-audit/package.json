@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/policy-audit",
+  "version": "0.1.0",
+  "description": "Audit OpenVerb policy decisions, declared effects, execution receipts and authorization test cases.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {"@openverb/manifest-validator": "0.1.0"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/policy-audit"
+  },
+  "publishConfig": {"access": "public"}
+}
