@@ -1,0 +1,30 @@
+name: Check OpenVerb Manifest Validator
+
+on:
+  push:
+    paths: ['libraries/manifest-validator/**', '.github/workflows/check-manifest-validator.yml']
+  pull_request:
+    paths: ['libraries/manifest-validator/**', '.github/workflows/check-manifest-validator.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-manifest-validator:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/manifest-validator --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" @openverb/diagrams@0.1.0
+          node node_modules/@openverb/manifest-validator/examples/demo.mjs

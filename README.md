@@ -35,6 +35,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Reconciliation](libraries/reconciliation/) | Pilot | Exact composite-key matching, discrepancy reports, and JSON export |
 | [OCR](libraries/ocr/) | Pilot | Local image text recognition, line coordinates, confidence, and text export |
 | [Verb Catalog](libraries/verb-catalog/) | npm pilot | Search and inspect supplied JavaScript and Python verb definitions |
+| [Manifest Validator](libraries/manifest-validator/) | npm pilot | Validate verb definitions and review declared contract changes |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
