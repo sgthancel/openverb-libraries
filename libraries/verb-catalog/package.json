@@ -1,0 +1,19 @@
+{
+  "name": "@openverb/verb-catalog",
+  "version": "0.1.0",
+  "description": "Search and inspect host-supplied OpenVerb verb definitions across JavaScript and Python libraries.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./verbs.json": "./verbs.json"
+  },
+  "files": ["src", "verbs.json", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {"@openverb/runtime": "2.0.0-beta.3"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/verb-catalog"
+  },
+  "publishConfig": {"access": "public"}
+}
