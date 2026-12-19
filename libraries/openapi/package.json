@@ -1,0 +1,27 @@
+{
+  "name": "@openverb/openapi",
+  "version": "0.1.0",
+  "description": "Convert selected OpenAPI operations into OpenVerb action definitions.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "examples"
+  ],
+  "dependencies": {
+    "ajv": "^8.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/openapi"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

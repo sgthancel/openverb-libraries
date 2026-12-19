@@ -1,0 +1,31 @@
+name: Check OpenVerb OpenAPI
+
+on:
+  push:
+    paths: ['libraries/openapi/**', '.github/workflows/check-openapi.yml']
+  pull_request:
+    paths: ['libraries/openapi/**', '.github/workflows/check-openapi.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  packed-openapi:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed converter and MCP demo
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/openapi --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" @openverb/runtime@2.0.0-beta.3 @openverb/mcp@0.1.0 @modelcontextprotocol/sdk@1.32.2
+          node node_modules/@openverb/openapi/examples/demo.mjs

@@ -30,6 +30,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [MCP](libraries/mcp/) | npm pilot | Expose selected OpenVerb actions through a local MCP server |
 | [Receipt Store](libraries/receipt-store/) | npm pilot | Record and query OpenVerb execution receipts in SQLite |
 | [Preview Report](libraries/preview-report/) | npm pilot | Render selected preview evidence as offline HTML and issue drafts |
+| [OpenAPI](libraries/openapi/) | npm pilot | Convert selected API operations into OpenVerb action definitions |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
