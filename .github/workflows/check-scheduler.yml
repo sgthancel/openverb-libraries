@@ -2,9 +2,9 @@ name: Check OpenVerb Scheduler
 
 on:
   push:
-    paths: ['libraries/scheduler/**', '.github/scheduler/check-scheduler.yml']
+    paths: ['libraries/scheduler/**', '.github/workflows/check-scheduler.yml']
   pull_request:
-    paths: ['libraries/scheduler/**', '.github/scheduler/check-scheduler.yml']
+    paths: ['libraries/scheduler/**', '.github/workflows/check-scheduler.yml']
   workflow_dispatch:
 
 permissions:

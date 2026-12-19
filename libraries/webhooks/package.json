@@ -1,0 +1,19 @@
+{
+  "name": "@openverb/webhooks",
+  "version": "0.1.0",
+  "description": "Authenticate incoming webhook deliveries and dispatch host-selected OpenVerb workflows.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "@openverb/workflows": "0.1.0",
+    "standardwebhooks": "1.4.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/webhooks"
+  },
+  "publishConfig": {"access": "public"}
+}

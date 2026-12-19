@@ -43,6 +43,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Replay](libraries/replay/) | npm pilot | Record and replay execution fixtures with behavioral regression reports |
 | [Observability](libraries/observability/) | npm pilot | OpenTelemetry traces, execution metrics, and outcome monitoring |
 | [Scheduler](libraries/scheduler/) | npm pilot | One-time, interval, and timezone-aware scheduled OpenVerb workflows |
+| [Webhooks](libraries/webhooks/) | npm pilot | Authenticate incoming webhook deliveries and dispatch OpenVerb workflows |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
