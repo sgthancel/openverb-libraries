@@ -1,0 +1,30 @@
+name: Check OpenVerb Observability
+
+on:
+  push:
+    paths: ['libraries/observability/**', '.github/workflows/check-observability.yml']
+  pull_request:
+    paths: ['libraries/observability/**', '.github/workflows/check-observability.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-observability:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/observability --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" @openverb/runtime@2.0.0-beta.3 @opentelemetry/api@1.10.0 @opentelemetry/sdk-trace@3.2.0 @opentelemetry/sdk-metrics@3.2.0 @opentelemetry/context-async-hooks@3.2.0
+          node node_modules/@openverb/observability/examples/demo.mjs
