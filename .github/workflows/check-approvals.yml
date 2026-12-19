@@ -1,0 +1,30 @@
+name: Check OpenVerb Approvals
+
+on:
+  push:
+    paths: ['libraries/approvals/**', '.github/workflows/check-approvals.yml']
+  pull_request:
+    paths: ['libraries/approvals/**', '.github/workflows/check-approvals.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-approvals:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/approvals --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" @openverb/policy@2.0.0-beta.3 @openverb/runtime@2.0.0-beta.3 @openverb/conformance@0.1.0
+          node node_modules/@openverb/approvals/examples/demo.mjs

@@ -1,0 +1,20 @@
+{
+  "name": "@openverb/approvals",
+  "version": "0.1.0",
+  "description": "Create expiring, single-use human approvals for exact OpenVerb execution requests.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "@openverb/runtime": "2.0.0-beta.3",
+    "@openverb/manifest-validator": "0.1.0",
+    "ajv": "^8.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/approvals"
+  },
+  "publishConfig": {"access": "public"}
+}
