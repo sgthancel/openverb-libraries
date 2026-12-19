@@ -1,0 +1,19 @@
+{
+  "name": "@openverb/conformance",
+  "version": "0.1.0",
+  "description": "Verify OpenVerb runtime contracts, execution fixtures, coverage, policies and receipts.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "@openverb/manifest-validator": "0.1.0",
+    "ajv": "^8.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/conformance"
+  },
+  "publishConfig": {"access": "public"}
+}

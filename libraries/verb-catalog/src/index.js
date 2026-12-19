@@ -106,12 +106,17 @@ export function createVerbCatalog({ sources }) {
 export function createVerbCatalogRuntime({ sources, policy, onReceipt, onEvent }) {
   if (typeof policy !== "function") throw new TypeError("Expected a host OpenVerb policy function.");
   const catalog = createVerbCatalog({ sources });
-  return createRuntime({
+  const config = {
     verbs: loadVerbCatalogVerbs(), policy, onReceipt, onEvent,
     handlers: {
       "verb-catalog/list_sources": async () => ({ sources: catalog.listSources() }),
       "verb-catalog/search": async (_context, args) => catalog.search(args),
       "verb-catalog/describe": async (_context, args) => ({ entry: catalog.describe(args) }),
     },
-  });
+  };
+  return {
+    introspect: loadVerbCatalogVerbs,
+    // Each invocation needs an independent receipt and event stream in the runtime beta.
+    execute: (request) => createRuntime(config).execute(request),
+  };
 }

@@ -59,6 +59,8 @@ async function execute(verbId, args = {}) {
   assert.equal(response.ok, true, response.error);
   assert.equal(response.receipt.verbId, verbId);
   assert.equal(response.receipt.status, "ok");
+  assert.equal(response.events.filter((event) => event.type === "policy.allowed").length, 1);
+  assert.ok(response.events.every((event) => event.executionId === response.receipt.executionId));
   executed.add(verbId);
   return response.result;
 }
@@ -71,6 +73,7 @@ assert.deepEqual([...executed].sort(), loadVerbCatalogVerbs().map((verb) => verb
 assert.equal((await runtime.execute({ verbId: "catalog.search", args: { limit: 0 }, actor, context: {} })).ok, false);
 assert.equal((await runtime.execute({ verbId: "catalog.search", args: {}, actor: { ...actor, id: "blocked" }, context: {} })).denied, true);
 assert.ok(receipts.some((receipt) => receipt.status === "denied"));
+assert.equal(new Set(receipts.map((receipt) => receipt.executionId)).size, receipts.length);
 
 const diagramRuntime = createDiagramRuntime({ nodes: [{ id: "start", label: "Start" }], edges: [], policy });
 const fromRuntime = createVerbCatalog({ sources: [{ id: "live", manifest: diagramRuntime.introspect() }] });

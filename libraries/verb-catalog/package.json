@@ -1,6 +1,6 @@
 {
   "name": "@openverb/verb-catalog",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search and inspect host-supplied OpenVerb verb definitions across JavaScript and Python libraries.",
   "type": "module",
   "exports": {
