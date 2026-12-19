@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/job-queue",
+  "version": "0.1.0",
+  "description": "Persistent SQLite-backed OpenVerb workflow jobs with bounded workers, scheduling and receipts.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22.13.0"},
+  "dependencies": {"@openverb/workflows": "0.1.0"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/job-queue"
+  },
+  "publishConfig": {"access": "public"}
+}

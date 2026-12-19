@@ -1,0 +1,30 @@
+name: Check OpenVerb Job Queue
+
+on:
+  push:
+    paths: ['libraries/job-queue/**', '.github/workflows/check-job-queue.yml']
+  pull_request:
+    paths: ['libraries/job-queue/**', '.github/workflows/check-job-queue.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-job-queue:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/job-queue --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" @openverb/runtime@2.0.0-beta.3
+          node node_modules/@openverb/job-queue/examples/demo.mjs
