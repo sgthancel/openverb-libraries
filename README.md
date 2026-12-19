@@ -33,6 +33,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [OpenAPI](libraries/openapi/) | npm pilot | Convert selected API operations into OpenVerb action definitions |
 | [Tabular](libraries/tabular/) | Pilot | Profile and validate delimited data and export accepted/rejected records |
 | [Reconciliation](libraries/reconciliation/) | Pilot | Exact composite-key matching, discrepancy reports, and JSON export |
+| [OCR](libraries/ocr/) | Pilot | Local image text recognition, line coordinates, confidence, and text export |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 

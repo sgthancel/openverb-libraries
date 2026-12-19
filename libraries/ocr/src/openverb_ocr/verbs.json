@@ -1,0 +1,47 @@
+{
+  "namespace": "openverb.ocr",
+  "version": "0.1.0",
+  "description": "Recognize text and text line locations in images with OpenVerb",
+  "verbs": [
+    {
+      "name": "ocr.recognize",
+      "category": "ocr",
+      "description": "Recognize text lines with image coordinates and confidence scores.",
+      "params": {},
+      "returns": {
+        "text": {
+          "type": "string",
+          "description": "Recognized lines separated by newlines."
+        },
+        "lines": {
+          "type": "array<object>",
+          "description": "Text, confidence, and four-point image coordinates for each line."
+        },
+        "width": {
+          "type": "number",
+          "description": "Image width in pixels."
+        },
+        "height": {
+          "type": "number",
+          "description": "Image height in pixels."
+        }
+      }
+    },
+    {
+      "name": "ocr.export_text",
+      "category": "ocr",
+      "description": "Write recognized text to a new UTF-8 file.",
+      "params": {},
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        },
+        "line_count": {
+          "type": "number",
+          "description": "Number of recognized lines."
+        }
+      }
+    }
+  ]
+}
