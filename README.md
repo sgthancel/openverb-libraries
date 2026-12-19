@@ -31,6 +31,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Receipt Store](libraries/receipt-store/) | npm pilot | Record and query OpenVerb execution receipts in SQLite |
 | [Preview Report](libraries/preview-report/) | npm pilot | Render selected preview evidence as offline HTML and issue drafts |
 | [OpenAPI](libraries/openapi/) | npm pilot | Convert selected API operations into OpenVerb action definitions |
+| [Tabular](libraries/tabular/) | Pilot | Profile and validate delimited data and export accepted/rejected records |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 

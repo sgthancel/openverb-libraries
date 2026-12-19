@@ -1,0 +1,87 @@
+{
+  "namespace": "openverb.tabular",
+  "version": "0.1.0",
+  "description": "Inspect and validate delimited tabular data.",
+  "verbs": [
+    {
+      "name": "table.profile",
+      "category": "tabular",
+      "description": "Profile columns and row widths.",
+      "params": {},
+      "returns": {
+        "columns": {
+          "type": "array<object>",
+          "description": "columns"
+        },
+        "row_count": {
+          "type": "number",
+          "description": "row count"
+        },
+        "malformed_count": {
+          "type": "number",
+          "description": "malformed count"
+        }
+      }
+    },
+    {
+      "name": "table.validate",
+      "category": "tabular",
+      "description": "Validate rows against selected column rules.",
+      "params": {
+        "schema": {
+          "type": "object",
+          "description": "Column names mapped to type and required rules.",
+          "required": true
+        }
+      },
+      "returns": {
+        "row_count": {
+          "type": "number",
+          "description": "row count"
+        },
+        "accepted_count": {
+          "type": "number",
+          "description": "accepted count"
+        },
+        "rejected_count": {
+          "type": "number",
+          "description": "rejected count"
+        },
+        "issues": {
+          "type": "array<object>",
+          "description": "issues"
+        },
+        "issues_truncated": {
+          "type": "boolean",
+          "description": "issues truncated"
+        }
+      }
+    },
+    {
+      "name": "table.export_validated",
+      "category": "tabular",
+      "description": "Export accepted CSV and rejected-row report in a new ZIP.",
+      "params": {
+        "schema": {
+          "type": "object",
+          "description": "Column names mapped to type and required rules.",
+          "required": true
+        }
+      },
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "output"
+        },
+        "accepted_count": {
+          "type": "number",
+          "description": "accepted count"
+        },
+        "rejected_count": {
+          "type": "number",
+          "description": "rejected count"
+        }
+      }
+    }
+  ]
+}
