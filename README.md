@@ -40,6 +40,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Workflows](libraries/workflows/) | npm pilot | Execute OpenVerb documents with sequential actions, conditions, and receipts |
 | [Policy Audit](libraries/policy-audit/) | npm pilot | Audit recorded policy decisions, receipts, declared effects, and authorization cases |
 | [Approvals](libraries/approvals/) | npm pilot | Expiring human approvals for exact, single-use runtime requests |
+| [Replay](libraries/replay/) | npm pilot | Record and replay execution fixtures with behavioral regression reports |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
