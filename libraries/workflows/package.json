@@ -1,0 +1,21 @@
+{
+  "name": "@openverb/workflows",
+  "version": "0.1.0",
+  "description": "Execute OpenVerb .ov documents sequentially with variables, conditions, policy and receipts.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "schema", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "@openverb/format": "2.0.0-beta.3",
+    "@openverb/runtime": "2.0.0-beta.3",
+    "@openverb/manifest-validator": "0.1.0",
+    "ajv": "^8.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/workflows"
+  },
+  "publishConfig": {"access": "public"}
+}

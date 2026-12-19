@@ -1,0 +1,30 @@
+name: Check OpenVerb Workflows
+
+on:
+  push:
+    paths: ['libraries/workflows/**', '.github/workflows/check-workflows.yml']
+  pull_request:
+    paths: ['libraries/workflows/**', '.github/workflows/check-workflows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-workflows:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/workflows --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" @openverb/diagrams@0.1.0 @openverb/runtime@2.0.0-beta.3
+          node node_modules/@openverb/workflows/examples/demo.mjs
