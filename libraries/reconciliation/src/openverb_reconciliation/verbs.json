@@ -1,0 +1,61 @@
+{
+  "namespace": "openverb.reconciliation",
+  "version": "0.1.0",
+  "description": "Compare keyed datasets and report discrepancies with OpenVerb",
+  "verbs": [
+    {
+      "name": "reconciliation.compare",
+      "category": "reconciliation",
+      "description": "Classify records by exact composite key and compare selected values.",
+      "params": {
+        "keys": {
+          "type": "object",
+          "description": "Left column names mapped to right key column names.",
+          "required": true
+        },
+        "fields": {
+          "type": "object",
+          "description": "Left column names mapped to right comparison column names.",
+          "required": true
+        }
+      },
+      "returns": {
+        "counts": {
+          "type": "object",
+          "description": "Counts of reconciliation groups."
+        },
+        "records": {
+          "type": "array<object>",
+          "description": "All reconciliation groups and differences."
+        }
+      }
+    },
+    {
+      "name": "reconciliation.export",
+      "category": "reconciliation",
+      "description": "Export a complete reconciliation report to a new JSON file.",
+      "params": {
+        "keys": {
+          "type": "object",
+          "description": "Left column names mapped to right key column names.",
+          "required": true
+        },
+        "fields": {
+          "type": "object",
+          "description": "Left column names mapped to right comparison column names.",
+          "required": true
+        }
+      },
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        },
+        "counts": {
+          "type": "object",
+          "description": "Counts of reconciliation groups."
+        }
+      }
+    }
+  ]
+}
