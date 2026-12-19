@@ -45,6 +45,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Scheduler](libraries/scheduler/) | npm pilot | One-time, interval, and timezone-aware scheduled OpenVerb workflows |
 | [Webhooks](libraries/webhooks/) | npm pilot | Authenticate incoming webhook deliveries and dispatch OpenVerb workflows |
 | [Job Queue](libraries/job-queue/) | npm pilot | Persistent SQLite workflow jobs and bounded concurrent workers |
+| [Secrets](libraries/secrets/) | npm pilot | Scoped secret providers and credential access for OpenVerb handlers |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
