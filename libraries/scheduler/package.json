@@ -1,0 +1,19 @@
+{
+  "name": "@openverb/scheduler",
+  "version": "0.1.0",
+  "description": "Schedule one-time and recurring OpenVerb workflows with timezone-aware cron and execution reports.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "@openverb/workflows": "0.1.0",
+    "cron-parser": "5.10.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/scheduler"
+  },
+  "publishConfig": {"access": "public"}
+}

@@ -1,0 +1,30 @@
+name: Check OpenVerb Scheduler
+
+on:
+  push:
+    paths: ['libraries/scheduler/**', '.github/scheduler/check-scheduler.yml']
+  pull_request:
+    paths: ['libraries/scheduler/**', '.github/scheduler/check-scheduler.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packed-scheduler:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Verify the installed npm tarball
+        shell: bash
+        run: |
+          tarball=$(npm pack ./libraries/scheduler --pack-destination "$RUNNER_TEMP" --quiet)
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund "./$tarball" @openverb/runtime@2.0.0-beta.3
+          node node_modules/@openverb/scheduler/examples/demo.mjs
