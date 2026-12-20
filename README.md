@@ -49,6 +49,8 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Data Transform](libraries/data-transform/) | Pilot | Ordered CSV and TSV transformations, normalization, preview, and export |
 | [Audio](libraries/audio/) | Pilot | Local audio editing, WAV/FLAC export, and optional speech transcription |
 
+| [Forms](libraries/forms/) | Pilot | JSON Schema validation, submission collection, and JSON export |
+
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
 ## Run the spreadsheet pilot

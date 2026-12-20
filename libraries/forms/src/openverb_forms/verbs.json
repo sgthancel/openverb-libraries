@@ -1,0 +1,108 @@
+{
+  "namespace": "openverb.forms",
+  "version": "0.1.0",
+  "description": "Validate and collect structured form submissions",
+  "verbs": [
+    {
+      "name": "form.describe",
+      "category": "forms",
+      "description": "Describe the host-selected form.",
+      "params": {},
+      "returns": {
+        "form_id": {
+          "type": "string",
+          "description": "Form identifier."
+        },
+        "schema": {
+          "type": "object",
+          "description": "JSON Schema definition."
+        }
+      }
+    },
+    {
+      "name": "form.validate",
+      "category": "forms",
+      "description": "Validate a submission without recording it.",
+      "params": {
+        "submission": {
+          "type": "object",
+          "description": "Structured submission.",
+          "required": true
+        }
+      },
+      "returns": {
+        "valid": {
+          "type": "boolean",
+          "description": "Whether validation succeeded."
+        },
+        "issues": {
+          "type": "array<object>",
+          "description": "Validation issue paths and keywords."
+        }
+      }
+    },
+    {
+      "name": "form.submit",
+      "category": "forms",
+      "description": "Record a valid submission with a caller-selected unique identifier.",
+      "params": {
+        "submission": {
+          "type": "object",
+          "description": "Structured submission.",
+          "required": true
+        },
+        "submission_id": {
+          "type": "string",
+          "description": "Stable submission identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "submission_id": {
+          "type": "string",
+          "description": "Submission identifier."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        },
+        "count": {
+          "type": "number",
+          "description": "Accepted submission count."
+        }
+      }
+    },
+    {
+      "name": "form.list_submissions",
+      "category": "forms",
+      "description": "List accepted submission identifiers.",
+      "params": {},
+      "returns": {
+        "submission_ids": {
+          "type": "array<string>",
+          "description": "Accepted identifiers."
+        },
+        "count": {
+          "type": "number",
+          "description": "Accepted submission count."
+        }
+      }
+    },
+    {
+      "name": "form.export_submissions",
+      "category": "forms",
+      "description": "Export accepted submissions to the host-selected JSON file.",
+      "params": {},
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        },
+        "count": {
+          "type": "number",
+          "description": "Exported submission count."
+        }
+      }
+    }
+  ]
+}
