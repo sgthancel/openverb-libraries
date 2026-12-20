@@ -1,0 +1,76 @@
+{
+  "namespace": "openverb.data_transform",
+  "version": "0.1.0",
+  "description": "Transform and normalize host-selected datasets using OpenVerb",
+  "verbs": [
+    {
+      "name": "data.transform_preview",
+      "category": "data_transform",
+      "description": "Preview the transformed dataset without writing a file.",
+      "params": {
+        "operations": {
+          "type": "array<object>",
+          "description": "Ordered transformation operations.",
+          "required": true
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum preview records, 0 through 100.",
+          "required": false
+        }
+      },
+      "returns": {
+        "columns": {
+          "type": "array<string>",
+          "description": "Output column names."
+        },
+        "row_count": {
+          "type": "number",
+          "description": "Output record count."
+        },
+        "steps": {
+          "type": "array<object>",
+          "description": "Per-operation counts."
+        },
+        "rows": {
+          "type": "array<array>",
+          "description": "Sample rows in column order."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether additional records exist."
+        }
+      }
+    },
+    {
+      "name": "data.transform_export",
+      "category": "data_transform",
+      "description": "Export the transformed dataset to a new host-selected CSV or TSV.",
+      "params": {
+        "operations": {
+          "type": "array<object>",
+          "description": "Ordered transformation operations.",
+          "required": true
+        }
+      },
+      "returns": {
+        "columns": {
+          "type": "array<string>",
+          "description": "Output column names."
+        },
+        "row_count": {
+          "type": "number",
+          "description": "Output record count."
+        },
+        "steps": {
+          "type": "array<object>",
+          "description": "Per-operation counts."
+        },
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        }
+      }
+    }
+  ]
+}
