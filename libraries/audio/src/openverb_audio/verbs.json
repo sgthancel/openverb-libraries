@@ -1,0 +1,331 @@
+{
+  "namespace": "openverb.audio",
+  "version": "0.1.0",
+  "description": "Inspect, edit and transcribe local audio with OpenVerb",
+  "verbs": [
+    {
+      "name": "audio.inspect",
+      "category": "audio",
+      "description": "Inspect current audio samples.",
+      "params": {},
+      "returns": {
+        "sample_rate": {
+          "type": "number",
+          "description": "Samples per second."
+        },
+        "channels": {
+          "type": "number",
+          "description": "Channel count."
+        },
+        "frames": {
+          "type": "number",
+          "description": "Current frame count."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Current duration in seconds."
+        },
+        "peak": {
+          "type": "number",
+          "description": "Peak absolute sample amplitude."
+        },
+        "rms": {
+          "type": "number",
+          "description": "Root mean square sample amplitude."
+        }
+      }
+    },
+    {
+      "name": "audio.trim",
+      "category": "audio",
+      "description": "Keep the selected time range.",
+      "params": {
+        "start": {
+          "type": "number",
+          "description": "Start seconds.",
+          "required": true
+        },
+        "end": {
+          "type": "number",
+          "description": "End seconds, exclusive.",
+          "required": true
+        }
+      },
+      "returns": {
+        "sample_rate": {
+          "type": "number",
+          "description": "Samples per second."
+        },
+        "channels": {
+          "type": "number",
+          "description": "Channel count."
+        },
+        "frames": {
+          "type": "number",
+          "description": "Current frame count."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Current duration in seconds."
+        },
+        "peak": {
+          "type": "number",
+          "description": "Peak absolute sample amplitude."
+        },
+        "rms": {
+          "type": "number",
+          "description": "Root mean square sample amplitude."
+        }
+      }
+    },
+    {
+      "name": "audio.gain",
+      "category": "audio",
+      "description": "Apply gain in decibels without clipping.",
+      "params": {
+        "db": {
+          "type": "number",
+          "description": "Gain in decibels.",
+          "required": true
+        }
+      },
+      "returns": {
+        "sample_rate": {
+          "type": "number",
+          "description": "Samples per second."
+        },
+        "channels": {
+          "type": "number",
+          "description": "Channel count."
+        },
+        "frames": {
+          "type": "number",
+          "description": "Current frame count."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Current duration in seconds."
+        },
+        "peak": {
+          "type": "number",
+          "description": "Peak absolute sample amplitude."
+        },
+        "rms": {
+          "type": "number",
+          "description": "Root mean square sample amplitude."
+        }
+      }
+    },
+    {
+      "name": "audio.normalize",
+      "category": "audio",
+      "description": "Normalize peak amplitude to a selected dBFS level.",
+      "params": {
+        "target_dbfs": {
+          "type": "number",
+          "description": "Peak target at or below 0 dBFS.",
+          "required": true
+        }
+      },
+      "returns": {
+        "sample_rate": {
+          "type": "number",
+          "description": "Samples per second."
+        },
+        "channels": {
+          "type": "number",
+          "description": "Channel count."
+        },
+        "frames": {
+          "type": "number",
+          "description": "Current frame count."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Current duration in seconds."
+        },
+        "peak": {
+          "type": "number",
+          "description": "Peak absolute sample amplitude."
+        },
+        "rms": {
+          "type": "number",
+          "description": "Root mean square sample amplitude."
+        }
+      }
+    },
+    {
+      "name": "audio.fade",
+      "category": "audio",
+      "description": "Apply a linear fade at one end.",
+      "params": {
+        "direction": {
+          "type": "string",
+          "description": "in or out.",
+          "required": true
+        },
+        "duration": {
+          "type": "number",
+          "description": "Fade seconds.",
+          "required": true
+        }
+      },
+      "returns": {
+        "sample_rate": {
+          "type": "number",
+          "description": "Samples per second."
+        },
+        "channels": {
+          "type": "number",
+          "description": "Channel count."
+        },
+        "frames": {
+          "type": "number",
+          "description": "Current frame count."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Current duration in seconds."
+        },
+        "peak": {
+          "type": "number",
+          "description": "Peak absolute sample amplitude."
+        },
+        "rms": {
+          "type": "number",
+          "description": "Root mean square sample amplitude."
+        }
+      }
+    },
+    {
+      "name": "audio.mixdown",
+      "category": "audio",
+      "description": "Average channels into mono.",
+      "params": {},
+      "returns": {
+        "sample_rate": {
+          "type": "number",
+          "description": "Samples per second."
+        },
+        "channels": {
+          "type": "number",
+          "description": "Channel count."
+        },
+        "frames": {
+          "type": "number",
+          "description": "Current frame count."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Current duration in seconds."
+        },
+        "peak": {
+          "type": "number",
+          "description": "Peak absolute sample amplitude."
+        },
+        "rms": {
+          "type": "number",
+          "description": "Root mean square sample amplitude."
+        }
+      }
+    },
+    {
+      "name": "audio.reset",
+      "category": "audio",
+      "description": "Restore the original audio snapshot.",
+      "params": {},
+      "returns": {
+        "sample_rate": {
+          "type": "number",
+          "description": "Samples per second."
+        },
+        "channels": {
+          "type": "number",
+          "description": "Channel count."
+        },
+        "frames": {
+          "type": "number",
+          "description": "Current frame count."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Current duration in seconds."
+        },
+        "peak": {
+          "type": "number",
+          "description": "Peak absolute sample amplitude."
+        },
+        "rms": {
+          "type": "number",
+          "description": "Root mean square sample amplitude."
+        }
+      }
+    },
+    {
+      "name": "audio.export",
+      "category": "audio",
+      "description": "Export edited samples to a new WAV or FLAC.",
+      "params": {},
+      "returns": {
+        "output": {
+          "type": "string",
+          "description": "Output filename."
+        },
+        "sample_rate": {
+          "type": "number",
+          "description": "Samples per second."
+        },
+        "channels": {
+          "type": "number",
+          "description": "Channel count."
+        },
+        "frames": {
+          "type": "number",
+          "description": "Current frame count."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Current duration in seconds."
+        },
+        "peak": {
+          "type": "number",
+          "description": "Peak absolute sample amplitude."
+        },
+        "rms": {
+          "type": "number",
+          "description": "Root mean square sample amplitude."
+        }
+      }
+    },
+    {
+      "name": "audio.transcribe",
+      "category": "audio",
+      "description": "Recognize speech using the host-configured transcription adapter.",
+      "params": {
+        "language": {
+          "type": "string",
+          "description": "Optional language code.",
+          "required": false
+        }
+      },
+      "returns": {
+        "text": {
+          "type": "string",
+          "description": "Transcript text."
+        },
+        "language": {
+          "type": "string",
+          "description": "Recognized language."
+        },
+        "language_probability": {
+          "type": "number",
+          "description": "Language confidence."
+        },
+        "segments": {
+          "type": "array<object>",
+          "description": "Timestamped text segments."
+        }
+      }
+    }
+  ]
+}
