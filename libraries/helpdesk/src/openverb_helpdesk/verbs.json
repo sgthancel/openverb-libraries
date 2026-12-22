@@ -1,0 +1,325 @@
+{
+  "namespace": "openverb.helpdesk",
+  "version": "0.1.0",
+  "description": "Track support tickets, assignments, conversation history, and resolutions.",
+  "verbs": [
+    {
+      "name": "ticket.create",
+      "category": "helpdesk",
+      "description": "Create an open support ticket.",
+      "params": {
+        "ticket_id": {
+          "type": "string",
+          "description": "Stable ticket identifier.",
+          "required": true
+        },
+        "requester_id": {
+          "type": "string",
+          "description": "Requester identifier.",
+          "required": true
+        },
+        "title": {
+          "type": "string",
+          "description": "Ticket title.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Initial request description.",
+          "required": true
+        },
+        "priority": {
+          "type": "string",
+          "description": "Priority: low, normal, high, or urgent.",
+          "required": false
+        }
+      },
+      "returns": {
+        "ticket": {
+          "type": "object",
+          "description": "Current ticket record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "ticket.get",
+      "category": "helpdesk",
+      "description": "Retrieve a support ticket.",
+      "params": {
+        "ticket_id": {
+          "type": "string",
+          "description": "Stable ticket identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "ticket": {
+          "type": "object",
+          "description": "Current ticket record."
+        }
+      }
+    },
+    {
+      "name": "ticket.list",
+      "category": "helpdesk",
+      "description": "List support tickets with filters.",
+      "params": {
+        "status": {
+          "type": "string",
+          "description": "Ticket status.",
+          "required": false
+        },
+        "priority": {
+          "type": "string",
+          "description": "Priority: low, normal, high, or urgent.",
+          "required": false
+        },
+        "requester_id": {
+          "type": "string",
+          "description": "Optional requester filter.",
+          "required": false
+        },
+        "assignee_id": {
+          "type": "string",
+          "description": "Optional assignee filter.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "tickets": {
+          "type": "array<object>",
+          "description": "Matching ticket records."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "ticket.assign",
+      "category": "helpdesk",
+      "description": "Assign or clear a ticket's assignee.",
+      "params": {
+        "ticket_id": {
+          "type": "string",
+          "description": "Stable ticket identifier.",
+          "required": true
+        },
+        "event_id": {
+          "type": "string",
+          "description": "Stable event identifier.",
+          "required": true
+        },
+        "actor_id": {
+          "type": "string",
+          "description": "Host-identified actor.",
+          "required": true
+        },
+        "assignee_id": {
+          "type": "string",
+          "description": "Assignee ID; omit to clear the assignment.",
+          "required": false
+        }
+      },
+      "returns": {
+        "ticket": {
+          "type": "object",
+          "description": "Current ticket record."
+        },
+        "event": {
+          "type": "object",
+          "description": "Recorded ticket event."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "ticket.prioritize",
+      "category": "helpdesk",
+      "description": "Set a ticket's priority.",
+      "params": {
+        "ticket_id": {
+          "type": "string",
+          "description": "Stable ticket identifier.",
+          "required": true
+        },
+        "event_id": {
+          "type": "string",
+          "description": "Stable event identifier.",
+          "required": true
+        },
+        "actor_id": {
+          "type": "string",
+          "description": "Host-identified actor.",
+          "required": true
+        },
+        "priority": {
+          "type": "string",
+          "description": "New priority.",
+          "required": true
+        }
+      },
+      "returns": {
+        "ticket": {
+          "type": "object",
+          "description": "Current ticket record."
+        },
+        "event": {
+          "type": "object",
+          "description": "Recorded ticket event."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "ticket.comment",
+      "category": "helpdesk",
+      "description": "Add a public comment or internal note.",
+      "params": {
+        "ticket_id": {
+          "type": "string",
+          "description": "Stable ticket identifier.",
+          "required": true
+        },
+        "event_id": {
+          "type": "string",
+          "description": "Stable event identifier.",
+          "required": true
+        },
+        "actor_id": {
+          "type": "string",
+          "description": "Host-identified actor.",
+          "required": true
+        },
+        "message": {
+          "type": "string",
+          "description": "Comment message.",
+          "required": true
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Public or internal.",
+          "required": false
+        }
+      },
+      "returns": {
+        "ticket": {
+          "type": "object",
+          "description": "Current ticket record."
+        },
+        "event": {
+          "type": "object",
+          "description": "Recorded ticket event."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "ticket.transition",
+      "category": "helpdesk",
+      "description": "Change ticket state with an explicit reason.",
+      "params": {
+        "ticket_id": {
+          "type": "string",
+          "description": "Stable ticket identifier.",
+          "required": true
+        },
+        "event_id": {
+          "type": "string",
+          "description": "Stable event identifier.",
+          "required": true
+        },
+        "actor_id": {
+          "type": "string",
+          "description": "Host-identified actor.",
+          "required": true
+        },
+        "status": {
+          "type": "string",
+          "description": "Target status.",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "description": "Transition or resolution reason.",
+          "required": true
+        }
+      },
+      "returns": {
+        "ticket": {
+          "type": "object",
+          "description": "Current ticket record."
+        },
+        "event": {
+          "type": "object",
+          "description": "Recorded ticket event."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "ticket.history",
+      "category": "helpdesk",
+      "description": "Read the ticket event history.",
+      "params": {
+        "ticket_id": {
+          "type": "string",
+          "description": "Stable ticket identifier.",
+          "required": true
+        },
+        "include_internal": {
+          "type": "boolean",
+          "description": "Include internal notes and administrative events.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "events": {
+          "type": "array<object>",
+          "description": "Ticket event records."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    }
+  ]
+}
