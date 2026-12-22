@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.helpdesk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Track support tickets, assignments, conversation history, and resolutions.",
   "verbs": [
     {
@@ -43,7 +43,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "ticket.create"
+      ]
     },
     {
       "name": "ticket.get",
@@ -61,7 +64,8 @@
           "type": "object",
           "description": "Current ticket record."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "ticket.list",
@@ -108,7 +112,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "ticket.assign",
@@ -149,7 +154,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "ticket.assign"
+      ]
     },
     {
       "name": "ticket.prioritize",
@@ -190,7 +198,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "ticket.prioritize"
+      ]
     },
     {
       "name": "ticket.comment",
@@ -236,7 +247,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "ticket.comment"
+      ]
     },
     {
       "name": "ticket.transition",
@@ -282,7 +296,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "ticket.transition"
+      ]
     },
     {
       "name": "ticket.history",
@@ -319,7 +336,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.cloud_drive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenVerb actions for finding and sharing Google Drive files.",
   "verbs": [
     {
@@ -28,7 +28,8 @@
           "type": "string",
           "description": "Continuation token, or an empty string."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "folder.list_items",
@@ -55,7 +56,8 @@
           "type": "string",
           "description": "Continuation token, or an empty string."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "file.get_version",
@@ -73,7 +75,8 @@
           "type": "object",
           "description": "File metadata, including its opaque Drive version."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "share.preview_link",
@@ -108,7 +111,10 @@
           "type": "string",
           "description": "The proposed Drive role, reader."
         }
-      }
+      },
+      "effects": [
+        "share.preview_link"
+      ]
     },
     {
       "name": "share.create_link",
@@ -139,7 +145,10 @@
           "type": "string",
           "description": "File URL."
         }
-      }
+      },
+      "effects": [
+        "share.create_link"
+      ]
     }
   ]
 }

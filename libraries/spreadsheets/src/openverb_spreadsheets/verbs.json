@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.spreadsheets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenVerb actions for reading and updating local Excel workbooks.",
   "verbs": [
     {
@@ -13,7 +13,8 @@
           "type": "array<string>",
           "description": "Worksheet names in workbook order."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "sheet.read_range",
@@ -44,7 +45,8 @@
           "type": "array<array>",
           "description": "Rows of cell values."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "sheet.preview_update",
@@ -80,7 +82,10 @@
           "type": "array<object>",
           "description": "Changed cells with their addresses and before and after values."
         }
-      }
+      },
+      "effects": [
+        "sheet.preview_update"
+      ]
     },
     {
       "name": "sheet.apply_update",
@@ -111,7 +116,10 @@
           "type": "array<object>",
           "description": "Changed cells with their addresses and before and after values."
         }
-      }
+      },
+      "effects": [
+        "sheet.apply_update"
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 name: Check libraries
-on: [push, pull_request]
+on: [push, pull_request, workflow_call]
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python tools/check_libraries.py --release ${{ matrix.library }}
+      - run: python -m pip wheel --no-deps ./packages/python-core -w core-dist
       - run: python -m pip wheel --no-deps ./libraries/${{ matrix.library }} -w dist
       - run: |
           import os
@@ -25,14 +26,46 @@ jobs:
           subprocess.run([sys.executable, "-m", "venv", ".venv"], check=True)
           python = str(Path(".venv") / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
           wheel, = Path("dist").glob("*.whl")
+          core, = Path("core-dist").glob("*.whl")
           library = Path("libraries") / os.environ["OPENVERB_LIBRARY"]
           distribution = f"{wheel}[demo]" if library.name == "pdf" else str(wheel)
-          subprocess.run([python, "-m", "pip", "install", distribution], check=True)
+          subprocess.run([python, "-m", "pip", "install", str(core), distribution], check=True)
+          subprocess.run([python, "-m", "pip", "check"], check=True)
           if library.name == "spreadsheets":
               subprocess.run([python, "-m", "unittest", "discover", "-s", str(library / "tests"), "-v"], check=True)
-          subprocess.run([python, str(library / "examples" / "demo.py")], check=True)
+          subprocess.run([python, "tools/check_python_compat.py", "--demo", library.name], check=True)
+          if library.name == "inventory":
+              subprocess.run([python, "tools/check_governed_libraries.py"], check=True)
           if library.name == "desktop-windows" and os.name == "nt":
               subprocess.run([python, str(library / "examples" / "demo.py"), "--native"], check=True)
         shell: python
         env:
           OPENVERB_LIBRARY: ${{ matrix.library }}
+  python-core:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.8', '3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip wheel --no-deps ./packages/python-core -w core-dist
+      - run: |
+          import pathlib, subprocess, sys
+          wheel, = pathlib.Path("core-dist").glob("*.whl")
+          subprocess.run([sys.executable, "-m", "pip", "install", str(wheel)], check=True)
+          subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "packages/python-core/tests", "-v"], check=True)
+        shell: python
+      - uses: actions/setup-node@v6
+        if: matrix.python == '3.11'
+        with:
+          node-version: '22'
+      - if: matrix.python == '3.11'
+        run: python tools/check_python_receipt_parity.py
+      - if: matrix.python == '3.11'
+        run: python -m pip install openverb-fellowship==0.1.0
+      - if: matrix.python == '3.11'
+        run: python tools/check_fellowship_compat.py

@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.ocr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Recognize text and text line locations in images with OpenVerb",
   "verbs": [
     {
@@ -25,7 +25,8 @@
           "type": "number",
           "description": "Image height in pixels."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "ocr.export_text",
@@ -41,7 +42,10 @@
           "type": "number",
           "description": "Number of recognized lines."
         }
-      }
+      },
+      "effects": [
+        "ocr.export_text"
+      ]
     }
   ]
 }

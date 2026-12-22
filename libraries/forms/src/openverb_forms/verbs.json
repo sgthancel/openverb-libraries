@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.forms",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Validate and collect structured form submissions",
   "verbs": [
     {
@@ -17,7 +17,8 @@
           "type": "object",
           "description": "JSON Schema definition."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "form.validate",
@@ -39,7 +40,8 @@
           "type": "array<object>",
           "description": "Validation issue paths and keywords."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "form.submit",
@@ -70,7 +72,10 @@
           "type": "number",
           "description": "Accepted submission count."
         }
-      }
+      },
+      "effects": [
+        "form.submit"
+      ]
     },
     {
       "name": "form.list_submissions",
@@ -86,7 +91,8 @@
           "type": "number",
           "description": "Accepted submission count."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "form.export_submissions",
@@ -102,7 +108,10 @@
           "type": "number",
           "description": "Exported submission count."
         }
-      }
+      },
+      "effects": [
+        "form.export_submissions"
+      ]
     }
   ]
 }

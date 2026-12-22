@@ -77,7 +77,9 @@ class ParcelSession:
         return self._index[parcel_id]
 
     def _record(self, index):
-        return {"parcel_id": self._ids[index], "geometry": mapping(self._geometries[index])}
+        # Shapely returns coordinate tuples; GeoJSON uses JSON arrays.
+        geometry = json.loads(json.dumps(mapping(self._geometries[index]), allow_nan=False))
+        return {"parcel_id": self._ids[index], "geometry": geometry}
 
     def _lookup(self, parcel_id):
         index = self._select(parcel_id)

@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.messaging",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenVerb actions for searching Slack messages and posting reviewed thread replies.",
   "verbs": [
     {
@@ -28,7 +28,8 @@
           "type": "number",
           "description": "Next page number, or zero when finished."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "thread.read",
@@ -60,7 +61,8 @@
           "type": "string",
           "description": "Continuation cursor, or an empty string."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "message.draft",
@@ -100,7 +102,10 @@
           "type": "string",
           "description": "Exact reply text for review."
         }
-      }
+      },
+      "effects": [
+        "message.draft"
+      ]
     },
     {
       "name": "message.post",
@@ -127,7 +132,10 @@
           "type": "string",
           "description": "New Slack message ID."
         }
-      }
+      },
+      "effects": [
+        "message.post"
+      ]
     }
   ]
 }

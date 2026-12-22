@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.desktop_windows",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenVerb actions for listing, focusing, and arranging Windows desktop windows.",
   "verbs": [
     {
@@ -13,7 +13,8 @@
           "type": "array<object>",
           "description": "Session window IDs, titles, process IDs, bounds, and states."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "window.focus",
@@ -31,7 +32,10 @@
           "type": "string",
           "description": "The focused window ID."
         }
-      }
+      },
+      "effects": [
+        "window.focus"
+      ]
     },
     {
       "name": "window.arrange",
@@ -73,7 +77,10 @@
           "type": "object",
           "description": "Actual Win32 bounds after the move."
         }
-      }
+      },
+      "effects": [
+        "window.arrange"
+      ]
     }
   ]
 }

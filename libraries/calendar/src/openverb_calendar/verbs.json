@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.calendar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenVerb actions for Google Calendar availability and event booking.",
   "verbs": [
     {
@@ -29,7 +29,8 @@
           "type": "array<object>",
           "description": "Up to 20 available slots with UTC start and end times."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "event.preview_create",
@@ -73,7 +74,10 @@
           "type": "string",
           "description": "Event end in UTC."
         }
-      }
+      },
+      "effects": [
+        "event.preview_create"
+      ]
     },
     {
       "name": "event.create",
@@ -100,7 +104,10 @@
           "type": "string",
           "description": "Google Calendar event URL if provided."
         }
-      }
+      },
+      "effects": [
+        "event.create"
+      ]
     }
   ]
 }

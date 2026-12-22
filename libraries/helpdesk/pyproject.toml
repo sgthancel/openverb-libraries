@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openverb-helpdesk"
-version = "0.1.0"
+version = "0.1.1"
 requires-python = ">=3.11"
 readme = "README.md"
 description = "Track support tickets, assignments, comments, and resolutions with OpenVerb"
-dependencies = ["openverb>=0.1,<0.2"]
+dependencies = ["openverb>=0.2,<0.3"]
 
 [tool.setuptools.package-data]
 openverb_helpdesk = ["verbs.json"]

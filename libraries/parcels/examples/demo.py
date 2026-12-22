@@ -52,6 +52,7 @@ def main():
                 data = response["data"]
                 assert set(data) == fields and data["source"] == expected
                 assert data["parcel"]["geometry"]["type"] == "MultiPolygon"
+                assert data == json.loads(json.dumps(data, allow_nan=False))
                 assert data["parcel"]["parcel_id"] == "subject"
             neighbors = call("parcel.find_adjoining")["data"]
             assert [row["parcel_id"] for row in neighbors["point_only"]] == ["corner"]

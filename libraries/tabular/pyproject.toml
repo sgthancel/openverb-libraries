@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openverb-tabular"
-version = "0.1.0"
+version = "0.1.1"
 description = "Profile and validate CSV and TSV data with OpenVerb"
 requires-python = ">=3.11"
 readme = "README.md"
-dependencies = ["openverb>=0.1,<0.2"]
+dependencies = ["openverb>=0.2,<0.3"]
 
 [tool.setuptools.package-data]
 openverb_tabular = ["verbs.json"]

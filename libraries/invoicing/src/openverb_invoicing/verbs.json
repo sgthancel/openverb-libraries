@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.invoicing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Calculate and manage invoice records with exact monetary arithmetic and a persistent lifecycle.",
   "verbs": [
     {
@@ -41,7 +41,8 @@
           "type": "object",
           "description": "Calculated monetary totals."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "invoice.create",
@@ -98,7 +99,10 @@
           "type": "boolean",
           "description": "Whether a new invoice was created."
         }
-      }
+      },
+      "effects": [
+        "invoice.create"
+      ]
     },
     {
       "name": "invoice.get",
@@ -116,7 +120,8 @@
           "type": "object",
           "description": "Stored invoice record."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "invoice.list",
@@ -148,7 +153,8 @@
           "type": "boolean",
           "description": "Whether more invoices exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "invoice.issue",
@@ -175,7 +181,10 @@
           "type": "boolean",
           "description": "Whether the state transitioned."
         }
-      }
+      },
+      "effects": [
+        "invoice.issue"
+      ]
     },
     {
       "name": "invoice.void",
@@ -202,7 +211,10 @@
           "type": "boolean",
           "description": "Whether the state transitioned."
         }
-      }
+      },
+      "effects": [
+        "invoice.void"
+      ]
     }
   ]
 }

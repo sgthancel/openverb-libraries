@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.accounting",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Manage balanced journal entries, accounts, and trial balances in one persistent currency ledger.",
   "verbs": [
     {
@@ -33,7 +33,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "account.register"
+      ]
     },
     {
       "name": "account.list",
@@ -60,7 +63,8 @@
           "type": "boolean",
           "description": "Whether more accounts exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "account.balance",
@@ -103,7 +107,8 @@
           "type": "number",
           "description": "Debits minus credits."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "journal.post",
@@ -140,7 +145,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "journal.post"
+      ]
     },
     {
       "name": "journal.get",
@@ -158,7 +166,8 @@
           "type": "object",
           "description": "Journal entry and its posting lines."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "journal.list",
@@ -190,7 +199,8 @@
           "type": "boolean",
           "description": "Whether more entries exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "journal.reverse",
@@ -227,7 +237,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "journal.reverse"
+      ]
     },
     {
       "name": "ledger.trial_balance",
@@ -265,7 +278,8 @@
           "type": "boolean",
           "description": "Whether debit balances equal credit balances."
         }
-      }
+      },
+      "effects": []
     }
   ]
 }

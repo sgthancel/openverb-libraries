@@ -2,6 +2,8 @@
 
 A standalone monorepo for new domain libraries for OpenVerb, the open standard for AI actions. Existing OpenVerb repositories are upstream references and dependencies.
 
+The [OpenVerb Python Core](packages/python-core/) is maintained here alongside its Python library consumers. Core 0.2 adds typed validation, governed execution, approval hooks, and JavaScript-compatible receipts. See [the compatibility checks](tools/check_python_compat.py).
+
 | Library | Status | Implementation |
 |---|---|---|
 | [Spreadsheets](libraries/spreadsheets/) | Pilot | Python adapter for local XLSX workbooks |

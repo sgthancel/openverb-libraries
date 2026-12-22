@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.parcels",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Look up and compare parcel polygons in a host-selected dataset.",
   "verbs": [
     {
@@ -23,7 +23,8 @@
           "type": "object",
           "description": "Dataset name, vintage, and coordinate system."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "parcel.find_adjoining",
@@ -57,7 +58,8 @@
           "type": "object",
           "description": "Dataset name, vintage, and coordinate system."
         }
-      }
+      },
+      "effects": []
     }
   ]
 }

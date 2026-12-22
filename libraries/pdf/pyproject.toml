@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openverb-pdf"
-version = "0.1.0"
+version = "0.1.1"
 requires-python = ">=3.11"
 readme = "README.md"
-dependencies = ["openverb>=0.1,<0.2", "pypdf>=7.3.1,<8"]
+dependencies = ["openverb>=0.2,<0.3", "pypdf>=7.3.1,<8"]
 
 [project.optional-dependencies]
 demo = ["reportlab>=4,<5"]

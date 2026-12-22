@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.procurement",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Track suppliers, reviewed purchase requests, orders, and goods receipts.",
   "verbs": [
     {
@@ -28,7 +28,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "supplier.register"
+      ]
     },
     {
       "name": "supplier.list",
@@ -55,7 +58,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "purchase.request",
@@ -102,7 +106,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "purchase.request"
+      ]
     },
     {
       "name": "purchase.review",
@@ -139,7 +146,10 @@
           "type": "boolean",
           "description": "Whether a state changed."
         }
-      }
+      },
+      "effects": [
+        "purchase.review"
+      ]
     },
     {
       "name": "purchase.get",
@@ -157,7 +167,8 @@
           "type": "object",
           "description": "Purchase request record."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "purchase.list",
@@ -189,7 +200,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "order.create",
@@ -221,7 +233,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "order.create"
+      ]
     },
     {
       "name": "order.get",
@@ -239,7 +254,8 @@
           "type": "object",
           "description": "Order and received quantities."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "order.list",
@@ -271,7 +287,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "order.receive",
@@ -307,7 +324,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "order.receive"
+      ]
     },
     {
       "name": "order.receipts",
@@ -339,7 +359,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "order.cancel",
@@ -366,7 +387,10 @@
           "type": "boolean",
           "description": "Whether a state changed."
         }
-      }
+      },
+      "effects": [
+        "order.cancel"
+      ]
     }
   ]
 }

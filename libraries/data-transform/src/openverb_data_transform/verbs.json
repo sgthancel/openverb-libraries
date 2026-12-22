@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.data_transform",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Transform and normalize host-selected datasets using OpenVerb",
   "verbs": [
     {
@@ -40,7 +40,8 @@
           "type": "boolean",
           "description": "Whether additional records exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "data.transform_export",
@@ -70,7 +71,10 @@
           "type": "string",
           "description": "Output filename."
         }
-      }
+      },
+      "effects": [
+        "data.transform_export"
+      ]
     }
   ]
 }

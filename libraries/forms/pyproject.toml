@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openverb-forms"
-version = "0.1.0"
+version = "0.1.1"
 requires-python = ">=3.11"
 readme = "README.md"
 description = "Validate and collect structured form submissions with OpenVerb"
-dependencies = ["openverb>=0.1,<0.2", "jsonschema>=4.23,<5", "referencing>=0.35,<1"]
+dependencies = ["openverb>=0.2,<0.3", "jsonschema>=4.23,<5", "referencing>=0.35,<1"]
 
 [tool.setuptools.package-data]
 openverb_forms = ["verbs.json"]

@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.tabular",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Inspect and validate delimited tabular data.",
   "verbs": [
     {
@@ -21,7 +21,8 @@
           "type": "number",
           "description": "malformed count"
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "table.validate",
@@ -55,7 +56,8 @@
           "type": "boolean",
           "description": "issues truncated"
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "table.export_validated",
@@ -81,7 +83,10 @@
           "type": "number",
           "description": "rejected count"
         }
-      }
+      },
+      "effects": [
+        "table.export_validated"
+      ]
     }
   ]
 }

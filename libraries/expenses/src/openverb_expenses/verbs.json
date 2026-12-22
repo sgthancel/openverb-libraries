@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.expenses",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Collect and review persistent expense records and summarize amounts by currency and category.",
   "verbs": [
     {
@@ -63,7 +63,10 @@
           "type": "boolean",
           "description": "Whether a new expense was created."
         }
-      }
+      },
+      "effects": [
+        "expense.submit"
+      ]
     },
     {
       "name": "expense.categorize",
@@ -90,7 +93,10 @@
           "type": "boolean",
           "description": "Whether the record changed."
         }
-      }
+      },
+      "effects": [
+        "expense.categorize"
+      ]
     },
     {
       "name": "expense.review",
@@ -127,7 +133,10 @@
           "type": "boolean",
           "description": "Whether the record changed."
         }
-      }
+      },
+      "effects": [
+        "expense.review"
+      ]
     },
     {
       "name": "expense.get",
@@ -145,7 +154,8 @@
           "type": "object",
           "description": "Stored expense record."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "expense.list",
@@ -192,7 +202,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "expense.summarize",
@@ -229,7 +240,8 @@
           "type": "number",
           "description": "Number of matching records."
         }
-      }
+      },
+      "effects": []
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.reconciliation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Compare keyed datasets and report discrepancies with OpenVerb",
   "verbs": [
     {
@@ -28,7 +28,8 @@
           "type": "array<object>",
           "description": "All reconciliation groups and differences."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "reconciliation.export",
@@ -55,7 +56,10 @@
           "type": "object",
           "description": "Counts of reconciliation groups."
         }
-      }
+      },
+      "effects": [
+        "reconciliation.export"
+      ]
     }
   ]
 }

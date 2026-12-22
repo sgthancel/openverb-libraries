@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.issue_tracking",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenVerb actions for GitHub issue search and reviewed bug reports.",
   "verbs": [
     {
@@ -28,7 +28,8 @@
           "type": "number",
           "description": "Next page, or zero when finished."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "issue.read",
@@ -46,7 +47,8 @@
           "type": "object",
           "description": "Issue metadata and Markdown body."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "issue.preview_create",
@@ -86,7 +88,10 @@
           "type": "string",
           "description": "Exact Markdown body for review."
         }
-      }
+      },
+      "effects": [
+        "issue.preview_create"
+      ]
     },
     {
       "name": "issue.create",
@@ -105,7 +110,10 @@
           "type": "object",
           "description": "Metadata and body for the created GitHub issue."
         }
-      }
+      },
+      "effects": [
+        "issue.create"
+      ]
     }
   ]
 }

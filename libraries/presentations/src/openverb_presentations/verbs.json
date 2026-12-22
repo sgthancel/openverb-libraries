@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.presentations",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenVerb actions for inspecting and filling PowerPoint templates.",
   "verbs": [
     {
@@ -13,7 +13,8 @@
           "type": "array<object>",
           "description": "Slide IDs, one-based positions, and titles."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "deck.inspect_template",
@@ -25,7 +26,8 @@
           "type": "array<string>",
           "description": "Unique keys in slide order."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "deck.fill_template",
@@ -51,7 +53,10 @@
           "type": "array<string>",
           "description": "Placeholder keys without supplied values."
         }
-      }
+      },
+      "effects": [
+        "deck.fill_template"
+      ]
     }
   ]
 }

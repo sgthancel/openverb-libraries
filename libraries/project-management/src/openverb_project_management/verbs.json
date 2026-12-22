@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.project_management",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Manage projects, milestones, tasks, and dependency-aware progress.",
   "verbs": [
     {
@@ -33,7 +33,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "project.create"
+      ]
     },
     {
       "name": "project.list",
@@ -60,7 +63,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "project.summary",
@@ -90,7 +94,8 @@
           "type": "number",
           "description": "Registered milestones."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "milestone.create",
@@ -127,7 +132,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "milestone.create"
+      ]
     },
     {
       "name": "milestone.list",
@@ -159,7 +167,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "task.create",
@@ -211,7 +220,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "task.create"
+      ]
     },
     {
       "name": "task.get",
@@ -229,7 +241,8 @@
           "type": "object",
           "description": "Current task record with dependencies."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "task.list",
@@ -276,7 +289,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "task.assign",
@@ -317,7 +331,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "task.assign"
+      ]
     },
     {
       "name": "task.depend",
@@ -363,7 +380,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "task.depend"
+      ]
     },
     {
       "name": "task.transition",
@@ -409,7 +429,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "task.transition"
+      ]
     },
     {
       "name": "task.history",
@@ -441,7 +464,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     }
   ]
 }

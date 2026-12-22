@@ -2,9 +2,9 @@ name: Check document packet example
 
 on:
   push:
-    paths: ['examples/document-packets/**', '.github/workflows/check-document-packets.yml']
+    paths: ['examples/document-packets/**', 'packages/python-core/**', 'libraries/documents/**', 'libraries/pdf/**', '.github/workflows/check-document-packets.yml']
   pull_request:
-    paths: ['examples/document-packets/**', '.github/workflows/check-document-packets.yml']
+    paths: ['examples/document-packets/**', 'packages/python-core/**', 'libraries/documents/**', 'libraries/pdf/**', '.github/workflows/check-document-packets.yml']
   workflow_dispatch:
 
 permissions:
@@ -19,5 +19,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer
-      - run: python -m pip install openverb-documents==0.1.0 'openverb-pdf[demo]==0.1.0'
+      - run: python -m pip install ./packages/python-core ./libraries/documents './libraries/pdf[demo]'
       - run: python examples/document-packets/demo.py

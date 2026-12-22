@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.inventory",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Track products, locations, and stock movements in a host-selected SQLite database.",
   "verbs": [
     {
@@ -33,7 +33,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "inventory.register_product"
+      ]
     },
     {
       "name": "inventory.register_location",
@@ -60,7 +63,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "inventory.register_location"
+      ]
     },
     {
       "name": "inventory.list_products",
@@ -87,7 +93,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "inventory.list_locations",
@@ -114,7 +121,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "inventory.balance",
@@ -159,7 +167,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "inventory.move",
@@ -206,7 +215,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "inventory.move"
+      ]
     },
     {
       "name": "inventory.history",
@@ -238,7 +250,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     }
   ]
 }

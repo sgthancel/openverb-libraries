@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.notebooks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenVerb actions for reading saved Jupyter notebooks.",
   "verbs": [
     {
@@ -13,7 +13,8 @@
           "type": "array<object>",
           "description": "Cell indices, types, and saved output counts."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "cell.read",
@@ -39,7 +40,8 @@
           "type": "string",
           "description": "Cell source text."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "output.export",
@@ -61,7 +63,10 @@
           "type": "number",
           "description": "Number of saved outputs omitted from the export."
         }
-      }
+      },
+      "effects": [
+        "output.export"
+      ]
     }
   ]
 }

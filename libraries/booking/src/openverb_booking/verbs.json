@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.booking",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Manage resource availability and reservations with persistent capacity checks.",
   "verbs": [
     {
@@ -33,7 +33,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "resource.register"
+      ]
     },
     {
       "name": "resource.list",
@@ -60,7 +63,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "availability.check",
@@ -113,7 +117,8 @@
           "type": "boolean",
           "description": "Whether requested units fit."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "reservation.book",
@@ -160,7 +165,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "reservation.book"
+      ]
     },
     {
       "name": "reservation.get",
@@ -178,7 +186,8 @@
           "type": "object",
           "description": "Current reservation record."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "reservation.list",
@@ -230,7 +239,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "reservation.reschedule",
@@ -276,7 +286,10 @@
           "type": "boolean",
           "description": "Whether a new record was created."
         }
-      }
+      },
+      "effects": [
+        "reservation.reschedule"
+      ]
     },
     {
       "name": "reservation.history",
@@ -308,7 +321,8 @@
           "type": "boolean",
           "description": "Whether more rows exist."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "reservation.cancel",
@@ -335,7 +349,10 @@
           "type": "boolean",
           "description": "Whether the state changed."
         }
-      }
+      },
+      "effects": [
+        "reservation.cancel"
+      ]
     }
   ]
 }

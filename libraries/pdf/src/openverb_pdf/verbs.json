@@ -1,6 +1,6 @@
 {
   "namespace": "openverb.pdf",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenVerb actions for filling PDF forms and assembling PDF packets.",
   "verbs": [
     {
@@ -13,7 +13,8 @@
           "type": "array<object>",
           "description": "Field names and current text values."
         }
-      }
+      },
+      "effects": []
     },
     {
       "name": "pdf.fill_form",
@@ -35,7 +36,10 @@
           "type": "array<string>",
           "description": "Names of the fields updated."
         }
-      }
+      },
+      "effects": [
+        "pdf.fill_form"
+      ]
     },
     {
       "name": "pdf.merge",
@@ -51,7 +55,10 @@
           "type": "number",
           "description": "Number of pages in the compiled packet."
         }
-      }
+      },
+      "effects": [
+        "pdf.merge"
+      ]
     }
   ]
 }
