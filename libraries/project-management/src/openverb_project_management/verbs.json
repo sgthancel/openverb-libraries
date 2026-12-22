@@ -1,0 +1,447 @@
+{
+  "namespace": "openverb.project_management",
+  "version": "0.1.0",
+  "description": "Manage projects, milestones, tasks, and dependency-aware progress.",
+  "verbs": [
+    {
+      "name": "project.create",
+      "category": "project_management",
+      "description": "Register a project.",
+      "params": {
+        "project_id": {
+          "type": "string",
+          "description": "Stable project identifier.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Project name.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Project description.",
+          "required": true
+        }
+      },
+      "returns": {
+        "project": {
+          "type": "object",
+          "description": "Project record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "project.list",
+      "category": "project_management",
+      "description": "List projects.",
+      "params": {
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "projects": {
+          "type": "array<object>",
+          "description": "Project records."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "project.summary",
+      "category": "project_management",
+      "description": "Summarize project progress.",
+      "params": {
+        "project_id": {
+          "type": "string",
+          "description": "Stable project identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "project": {
+          "type": "object",
+          "description": "Project record."
+        },
+        "task_counts": {
+          "type": "object",
+          "description": "Counts by task status."
+        },
+        "ready_count": {
+          "type": "number",
+          "description": "Tasks ready to start."
+        },
+        "milestone_count": {
+          "type": "number",
+          "description": "Registered milestones."
+        }
+      }
+    },
+    {
+      "name": "milestone.create",
+      "category": "project_management",
+      "description": "Register a milestone in a project.",
+      "params": {
+        "milestone_id": {
+          "type": "string",
+          "description": "Stable milestone identifier.",
+          "required": true
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Stable project identifier.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Milestone name.",
+          "required": true
+        },
+        "due_date": {
+          "type": "string",
+          "description": "Optional due date in YYYY-MM-DD.",
+          "required": false
+        }
+      },
+      "returns": {
+        "milestone": {
+          "type": "object",
+          "description": "Milestone record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "milestone.list",
+      "category": "project_management",
+      "description": "List project milestones and completion counts.",
+      "params": {
+        "project_id": {
+          "type": "string",
+          "description": "Stable project identifier.",
+          "required": true
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "milestones": {
+          "type": "array<object>",
+          "description": "Milestones and progress."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "task.create",
+      "category": "project_management",
+      "description": "Create a project task.",
+      "params": {
+        "task_id": {
+          "type": "string",
+          "description": "Stable task identifier.",
+          "required": true
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Stable project identifier.",
+          "required": true
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Task description.",
+          "required": true
+        },
+        "milestone_id": {
+          "type": "string",
+          "description": "Optional milestone ID.",
+          "required": false
+        },
+        "assignee_id": {
+          "type": "string",
+          "description": "Optional assignee ID.",
+          "required": false
+        },
+        "due_date": {
+          "type": "string",
+          "description": "Optional due date in YYYY-MM-DD.",
+          "required": false
+        }
+      },
+      "returns": {
+        "task": {
+          "type": "object",
+          "description": "Current task record with dependencies."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "task.get",
+      "category": "project_management",
+      "description": "Retrieve a task and its dependencies.",
+      "params": {
+        "task_id": {
+          "type": "string",
+          "description": "Stable task identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "task": {
+          "type": "object",
+          "description": "Current task record with dependencies."
+        }
+      }
+    },
+    {
+      "name": "task.list",
+      "category": "project_management",
+      "description": "List project tasks with status, milestone, and assignee filters.",
+      "params": {
+        "project_id": {
+          "type": "string",
+          "description": "Stable project identifier.",
+          "required": true
+        },
+        "status": {
+          "type": "string",
+          "description": "Optional todo, in_progress, or done status.",
+          "required": false
+        },
+        "milestone_id": {
+          "type": "string",
+          "description": "Optional milestone filter.",
+          "required": false
+        },
+        "assignee_id": {
+          "type": "string",
+          "description": "Optional assignee filter.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "tasks": {
+          "type": "array<object>",
+          "description": "Matching tasks."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "task.assign",
+      "category": "project_management",
+      "description": "Assign or clear a task assignment.",
+      "params": {
+        "task_id": {
+          "type": "string",
+          "description": "Stable task identifier.",
+          "required": true
+        },
+        "change_id": {
+          "type": "string",
+          "description": "Stable task change identifier.",
+          "required": true
+        },
+        "actor_id": {
+          "type": "string",
+          "description": "Host-identified actor.",
+          "required": true
+        },
+        "assignee_id": {
+          "type": "string",
+          "description": "Assignee ID, omit to clear.",
+          "required": false
+        }
+      },
+      "returns": {
+        "task": {
+          "type": "object",
+          "description": "Current task record with dependencies."
+        },
+        "change": {
+          "type": "object",
+          "description": "Recorded change."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "task.depend",
+      "category": "project_management",
+      "description": "Add or remove a task prerequisite.",
+      "params": {
+        "task_id": {
+          "type": "string",
+          "description": "Stable task identifier.",
+          "required": true
+        },
+        "change_id": {
+          "type": "string",
+          "description": "Stable task change identifier.",
+          "required": true
+        },
+        "actor_id": {
+          "type": "string",
+          "description": "Host-identified actor.",
+          "required": true
+        },
+        "predecessor_id": {
+          "type": "string",
+          "description": "Prerequisite task ID.",
+          "required": true
+        },
+        "remove": {
+          "type": "boolean",
+          "description": "Remove an existing dependency; default false.",
+          "required": false
+        }
+      },
+      "returns": {
+        "task": {
+          "type": "object",
+          "description": "Current task record with dependencies."
+        },
+        "change": {
+          "type": "object",
+          "description": "Recorded change."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "task.transition",
+      "category": "project_management",
+      "description": "Record a task status change.",
+      "params": {
+        "task_id": {
+          "type": "string",
+          "description": "Stable task identifier.",
+          "required": true
+        },
+        "change_id": {
+          "type": "string",
+          "description": "Stable task change identifier.",
+          "required": true
+        },
+        "actor_id": {
+          "type": "string",
+          "description": "Host-identified actor.",
+          "required": true
+        },
+        "status": {
+          "type": "string",
+          "description": "Target todo, in_progress, or done status.",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for transition.",
+          "required": true
+        }
+      },
+      "returns": {
+        "task": {
+          "type": "object",
+          "description": "Current task record with dependencies."
+        },
+        "change": {
+          "type": "object",
+          "description": "Recorded change."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "task.history",
+      "category": "project_management",
+      "description": "List task change history.",
+      "params": {
+        "task_id": {
+          "type": "string",
+          "description": "Stable task identifier.",
+          "required": true
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "changes": {
+          "type": "array<object>",
+          "description": "Recorded changes."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    }
+  ]
+}

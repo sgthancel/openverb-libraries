@@ -61,6 +61,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Procurement](libraries/procurement/) | Pilot | Suppliers, reviewed purchase requests, orders, and partial goods receipts |
 | [Helpdesk](libraries/helpdesk/) | Pilot | Persistent support tickets, assignments, conversations, and resolution history |
 | [Booking](libraries/booking/) | Pilot | Persistent resource availability, capacity-limited reservations, rescheduling, and cancellations |
+| [Project Management](libraries/project-management/) | Pilot | Persistent projects, milestones, tasks, dependencies, and progress summaries |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
