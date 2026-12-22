@@ -1,0 +1,235 @@
+{
+  "namespace": "openverb.expenses",
+  "version": "0.1.0",
+  "description": "Collect and review persistent expense records and summarize amounts by currency and category.",
+  "verbs": [
+    {
+      "name": "expense.submit",
+      "category": "expenses",
+      "description": "Record a pending expense with a stable identifier.",
+      "params": {
+        "expense_id": {
+          "type": "string",
+          "description": "Stable expense identifier.",
+          "required": true
+        },
+        "submitter_id": {
+          "type": "string",
+          "description": "Host-identified submitter.",
+          "required": true
+        },
+        "merchant": {
+          "type": "string",
+          "description": "Merchant or payee name.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Expense description.",
+          "required": true
+        },
+        "expense_date": {
+          "type": "string",
+          "description": "Expense date in YYYY-MM-DD.",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "description": "Three-letter uppercase currency code.",
+          "required": true
+        },
+        "minor_unit": {
+          "type": "number",
+          "description": "Currency decimal places, 0 through 6.",
+          "required": true
+        },
+        "amount_minor": {
+          "type": "number",
+          "description": "Positive integer monetary amount in minor units.",
+          "required": true
+        },
+        "receipt_reference": {
+          "type": "string",
+          "description": "Optional host-managed receipt reference.",
+          "required": false
+        }
+      },
+      "returns": {
+        "expense": {
+          "type": "object",
+          "description": "Stored expense record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new expense was created."
+        }
+      }
+    },
+    {
+      "name": "expense.categorize",
+      "category": "expenses",
+      "description": "Assign a category to a pending expense.",
+      "params": {
+        "expense_id": {
+          "type": "string",
+          "description": "Stable expense identifier.",
+          "required": true
+        },
+        "category": {
+          "type": "string",
+          "description": "Host-selected category.",
+          "required": true
+        }
+      },
+      "returns": {
+        "expense": {
+          "type": "object",
+          "description": "Stored expense record."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the record changed."
+        }
+      }
+    },
+    {
+      "name": "expense.review",
+      "category": "expenses",
+      "description": "Approve or reject a pending expense, retaining the reviewer and reason.",
+      "params": {
+        "expense_id": {
+          "type": "string",
+          "description": "Stable expense identifier.",
+          "required": true
+        },
+        "reviewer_id": {
+          "type": "string",
+          "description": "Host-identified reviewer.",
+          "required": true
+        },
+        "decision": {
+          "type": "string",
+          "description": "Approved or rejected.",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "description": "Review reason.",
+          "required": true
+        }
+      },
+      "returns": {
+        "expense": {
+          "type": "object",
+          "description": "Stored expense record."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the record changed."
+        }
+      }
+    },
+    {
+      "name": "expense.get",
+      "category": "expenses",
+      "description": "Retrieve a submitted expense and its review metadata.",
+      "params": {
+        "expense_id": {
+          "type": "string",
+          "description": "Stable expense identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "expense": {
+          "type": "object",
+          "description": "Stored expense record."
+        }
+      }
+    },
+    {
+      "name": "expense.list",
+      "category": "expenses",
+      "description": "List expenses with optional status, submitter, date, and pagination filters.",
+      "params": {
+        "status": {
+          "type": "string",
+          "description": "Optional pending, approved, or rejected status.",
+          "required": false
+        },
+        "submitter_id": {
+          "type": "string",
+          "description": "Optional submitter filter.",
+          "required": false
+        },
+        "from_date": {
+          "type": "string",
+          "description": "Optional inclusive start date.",
+          "required": false
+        },
+        "through_date": {
+          "type": "string",
+          "description": "Optional inclusive end date.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "expenses": {
+          "type": "array<object>",
+          "description": "Matching expense records."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "expense.summarize",
+      "category": "expenses",
+      "description": "Sum matching expense amounts by currency, precision and category.",
+      "params": {
+        "status": {
+          "type": "string",
+          "description": "Optional pending, approved, or rejected status.",
+          "required": false
+        },
+        "submitter_id": {
+          "type": "string",
+          "description": "Optional submitter filter.",
+          "required": false
+        },
+        "from_date": {
+          "type": "string",
+          "description": "Optional inclusive start date.",
+          "required": false
+        },
+        "through_date": {
+          "type": "string",
+          "description": "Optional inclusive end date.",
+          "required": false
+        }
+      },
+      "returns": {
+        "groups": {
+          "type": "array<object>",
+          "description": "Grouped amounts and counts."
+        },
+        "expense_count": {
+          "type": "number",
+          "description": "Number of matching records."
+        }
+      }
+    }
+  ]
+}
