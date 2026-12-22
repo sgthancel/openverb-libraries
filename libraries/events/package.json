@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/events",
+  "version": "0.1.0",
+  "description": "Subscribe to and dispatch OpenVerb runtime events with scoped filters.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22"},
+  "peerDependencies": {"@openverb/runtime": "2.0.0-beta.3"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/events"
+  },
+  "publishConfig": {"access": "public"}
+}
