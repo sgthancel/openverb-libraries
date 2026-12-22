@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/rate-limit",
+  "version": "0.1.0",
+  "description": "Host-configured fixed-window action quotas for OpenVerb runtime policies.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22"},
+  "peerDependencies": {"@openverb/runtime": "2.0.0-beta.3"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/rate-limit"
+  },
+  "publishConfig": {"access": "public"}
+}
