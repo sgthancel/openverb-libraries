@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/idempotency",
+  "version": "0.1.0",
+  "description": "Persistent, scoped idempotency keys for OpenVerb execution requests.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22.13.0"},
+  "peerDependencies": {"@openverb/runtime": "2.0.0-beta.3"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/idempotency"
+  },
+  "publishConfig": {"access": "public"}
+}

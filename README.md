@@ -50,6 +50,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Audio](libraries/audio/) | Pilot | Local audio editing, WAV/FLAC export, and optional speech transcription |
 | [Forms](libraries/forms/) | Pilot | JSON Schema validation, submission collection, and JSON export |
 | [Rate Limit](libraries/rate-limit/) | npm pilot | Host-configured action quotas and scoped fixed-window enforcement |
+| [Idempotency](libraries/idempotency/) | npm pilot | Persistent scoped execution claims and replay of recorded results |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 
