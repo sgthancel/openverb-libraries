@@ -56,6 +56,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Notifications](libraries/notifications/) | npm pilot | Durable tenant-scoped execution and approval notification delivery |
 | [Inventory](libraries/inventory/) | Pilot | Persistent product and location records, stock balances, and atomic stock movements |
 | [Invoicing](libraries/invoicing/) | Pilot | Exact invoice calculations and persistent draft, issue, and void records |
+| [Accounting](libraries/accounting/) | Pilot | Persistent double-entry journal, account balances, and trial balances |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 

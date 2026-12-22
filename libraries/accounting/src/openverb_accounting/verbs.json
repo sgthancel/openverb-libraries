@@ -1,0 +1,271 @@
+{
+  "namespace": "openverb.accounting",
+  "version": "0.1.0",
+  "description": "Manage balanced journal entries, accounts, and trial balances in one persistent currency ledger.",
+  "verbs": [
+    {
+      "name": "account.register",
+      "category": "accounting",
+      "description": "Register an immutable ledger account.",
+      "params": {
+        "account_id": {
+          "type": "string",
+          "description": "Stable ledger account identifier.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Account display name.",
+          "required": true
+        },
+        "account_type": {
+          "type": "string",
+          "description": "Asset, liability, equity, revenue, or expense.",
+          "required": true
+        }
+      },
+      "returns": {
+        "account": {
+          "type": "object",
+          "description": "Ledger account."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "account.list",
+      "category": "accounting",
+      "description": "List ledger accounts by identifier.",
+      "params": {
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows, 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "accounts": {
+          "type": "array<object>",
+          "description": "Ledger accounts."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more accounts exist."
+        }
+      }
+    },
+    {
+      "name": "account.balance",
+      "category": "accounting",
+      "description": "Report total debits, credits and debit-minus-credit balance for an account.",
+      "params": {
+        "account_id": {
+          "type": "string",
+          "description": "Stable ledger account identifier.",
+          "required": true
+        },
+        "through_date": {
+          "type": "string",
+          "description": "Optional inclusive reporting date in YYYY-MM-DD.",
+          "required": false
+        }
+      },
+      "returns": {
+        "currency": {
+          "type": "string",
+          "description": "Ledger currency code."
+        },
+        "minor_unit": {
+          "type": "number",
+          "description": "Ledger currency decimal places."
+        },
+        "account": {
+          "type": "object",
+          "description": "Ledger account."
+        },
+        "debit_minor": {
+          "type": "number",
+          "description": "Total posted debits."
+        },
+        "credit_minor": {
+          "type": "number",
+          "description": "Total posted credits."
+        },
+        "balance_minor": {
+          "type": "number",
+          "description": "Debits minus credits."
+        }
+      }
+    },
+    {
+      "name": "journal.post",
+      "category": "accounting",
+      "description": "Post an immutable balanced journal entry.",
+      "params": {
+        "entry_id": {
+          "type": "string",
+          "description": "Stable journal entry identifier.",
+          "required": true
+        },
+        "entry_date": {
+          "type": "string",
+          "description": "Journal date in YYYY-MM-DD.",
+          "required": true
+        },
+        "memo": {
+          "type": "string",
+          "description": "Entry description or reversal reason.",
+          "required": true
+        },
+        "lines": {
+          "type": "array<object>",
+          "description": "Posting lines with account ID and debit or credit minor units.",
+          "required": true
+        }
+      },
+      "returns": {
+        "entry": {
+          "type": "object",
+          "description": "Journal entry and its posting lines."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "journal.get",
+      "category": "accounting",
+      "description": "Retrieve an immutable journal entry.",
+      "params": {
+        "entry_id": {
+          "type": "string",
+          "description": "Stable journal entry identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "entry": {
+          "type": "object",
+          "description": "Journal entry and its posting lines."
+        }
+      }
+    },
+    {
+      "name": "journal.list",
+      "category": "accounting",
+      "description": "List journal entry summaries in posting order.",
+      "params": {
+        "through_date": {
+          "type": "string",
+          "description": "Optional inclusive reporting date in YYYY-MM-DD.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows, 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "entries": {
+          "type": "array<object>",
+          "description": "Journal summaries."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more entries exist."
+        }
+      }
+    },
+    {
+      "name": "journal.reverse",
+      "category": "accounting",
+      "description": "Post an equal and opposite entry for a previously posted journal.",
+      "params": {
+        "entry_id": {
+          "type": "string",
+          "description": "Stable journal entry identifier.",
+          "required": true
+        },
+        "original_entry_id": {
+          "type": "string",
+          "description": "Journal entry to reverse.",
+          "required": true
+        },
+        "entry_date": {
+          "type": "string",
+          "description": "Journal date in YYYY-MM-DD.",
+          "required": true
+        },
+        "memo": {
+          "type": "string",
+          "description": "Entry description or reversal reason.",
+          "required": true
+        }
+      },
+      "returns": {
+        "entry": {
+          "type": "object",
+          "description": "Journal entry and its posting lines."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "ledger.trial_balance",
+      "category": "accounting",
+      "description": "Calculate account debit and credit balances through an optional inclusive date.",
+      "params": {
+        "through_date": {
+          "type": "string",
+          "description": "Optional inclusive reporting date in YYYY-MM-DD.",
+          "required": false
+        }
+      },
+      "returns": {
+        "currency": {
+          "type": "string",
+          "description": "Ledger currency code."
+        },
+        "minor_unit": {
+          "type": "number",
+          "description": "Ledger currency decimal places."
+        },
+        "accounts": {
+          "type": "array<object>",
+          "description": "Account balances and classifications."
+        },
+        "debit_minor": {
+          "type": "number",
+          "description": "Total debit balances."
+        },
+        "credit_minor": {
+          "type": "number",
+          "description": "Total credit balances."
+        },
+        "balanced": {
+          "type": "boolean",
+          "description": "Whether debit balances equal credit balances."
+        }
+      }
+    }
+  ]
+}
