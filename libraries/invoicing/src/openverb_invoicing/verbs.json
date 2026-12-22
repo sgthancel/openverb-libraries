@@ -1,0 +1,208 @@
+{
+  "namespace": "openverb.invoicing",
+  "version": "0.1.0",
+  "description": "Calculate and manage invoice records with exact monetary arithmetic and a persistent lifecycle.",
+  "verbs": [
+    {
+      "name": "invoice.calculate",
+      "category": "invoicing",
+      "description": "Calculate invoice line and document totals without storing a record.",
+      "params": {
+        "currency": {
+          "type": "string",
+          "description": "Host-selected three-letter currency code.",
+          "required": true
+        },
+        "minor_unit": {
+          "type": "number",
+          "description": "Host-selected number of decimal places in money amounts.",
+          "required": true
+        },
+        "lines": {
+          "type": "array<object>",
+          "description": "Invoice lines with description, quantity, unit price and optional explicit discount/tax amounts.",
+          "required": true
+        }
+      },
+      "returns": {
+        "currency": {
+          "type": "string",
+          "description": "Currency code."
+        },
+        "minor_unit": {
+          "type": "number",
+          "description": "Currency decimal places."
+        },
+        "lines": {
+          "type": "array<object>",
+          "description": "Validated lines and calculated amounts."
+        },
+        "totals": {
+          "type": "object",
+          "description": "Calculated monetary totals."
+        }
+      }
+    },
+    {
+      "name": "invoice.create",
+      "category": "invoicing",
+      "description": "Validate and store an immutable draft invoice.",
+      "params": {
+        "invoice_id": {
+          "type": "string",
+          "description": "Stable invoice identifier.",
+          "required": true
+        },
+        "seller": {
+          "type": "string",
+          "description": "Seller display name.",
+          "required": true
+        },
+        "buyer": {
+          "type": "string",
+          "description": "Buyer display name.",
+          "required": true
+        },
+        "invoice_date": {
+          "type": "string",
+          "description": "Invoice date in YYYY-MM-DD.",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "description": "Host-selected three-letter currency code.",
+          "required": true
+        },
+        "minor_unit": {
+          "type": "number",
+          "description": "Host-selected number of decimal places in money amounts.",
+          "required": true
+        },
+        "lines": {
+          "type": "array<object>",
+          "description": "Invoice lines with description, quantity, unit price and optional explicit discount/tax amounts.",
+          "required": true
+        },
+        "due_date": {
+          "type": "string",
+          "description": "Optional payment due date in YYYY-MM-DD.",
+          "required": false
+        }
+      },
+      "returns": {
+        "invoice": {
+          "type": "object",
+          "description": "Stored invoice record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new invoice was created."
+        }
+      }
+    },
+    {
+      "name": "invoice.get",
+      "category": "invoicing",
+      "description": "Retrieve a stored invoice.",
+      "params": {
+        "invoice_id": {
+          "type": "string",
+          "description": "Stable invoice identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "invoice": {
+          "type": "object",
+          "description": "Stored invoice record."
+        }
+      }
+    },
+    {
+      "name": "invoice.list",
+      "category": "invoicing",
+      "description": "List invoices by creation order, optionally filtering by status.",
+      "params": {
+        "status": {
+          "type": "string",
+          "description": "Optional draft, issued, or void status.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows, 1 through 100.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "invoices": {
+          "type": "array<object>",
+          "description": "Invoice summaries."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more invoices exist."
+        }
+      }
+    },
+    {
+      "name": "invoice.issue",
+      "category": "invoicing",
+      "description": "Assign a unique invoice number and issue a draft.",
+      "params": {
+        "invoice_id": {
+          "type": "string",
+          "description": "Stable invoice identifier.",
+          "required": true
+        },
+        "invoice_number": {
+          "type": "string",
+          "description": "Host-assigned invoice number.",
+          "required": true
+        }
+      },
+      "returns": {
+        "invoice": {
+          "type": "object",
+          "description": "Stored invoice record."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the state transitioned."
+        }
+      }
+    },
+    {
+      "name": "invoice.void",
+      "category": "invoicing",
+      "description": "Mark an invoice void with a recorded reason.",
+      "params": {
+        "invoice_id": {
+          "type": "string",
+          "description": "Stable invoice identifier.",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for voiding.",
+          "required": true
+        }
+      },
+      "returns": {
+        "invoice": {
+          "type": "object",
+          "description": "Stored invoice record."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the state transitioned."
+        }
+      }
+    }
+  ]
+}

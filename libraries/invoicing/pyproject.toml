@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openverb-invoicing"
+version = "0.1.0"
+requires-python = ">=3.11"
+readme = "README.md"
+description = "Create, calculate, and manage invoice records with OpenVerb"
+dependencies = ["openverb>=0.1,<0.2"]
+
+[tool.setuptools.package-data]
+openverb_invoicing = ["verbs.json"]

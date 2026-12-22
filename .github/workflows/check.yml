@@ -7,7 +7,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
-        library: [spreadsheets, cad, documents, pdf, email, calendar, cloud-drive, presentations, messaging, desktop-windows, databases, issue-tracking, knowledge-base, notebooks, parcels, qti, tabular, reconciliation, ocr, data-transform, audio, forms, inventory]
+        library: [spreadsheets, cad, documents, pdf, email, calendar, cloud-drive, presentations, messaging, desktop-windows, databases, issue-tracking, knowledge-base, notebooks, parcels, qti, tabular, reconciliation, ocr, data-transform, audio, forms, inventory, invoicing]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
