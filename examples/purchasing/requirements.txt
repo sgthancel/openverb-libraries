@@ -1,0 +1,4 @@
+openverb==0.2.0
+openverb-inventory==0.1.1
+openverb-procurement==0.1.1
+openverb-accounting==0.1.1

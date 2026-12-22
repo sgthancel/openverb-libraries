@@ -1,0 +1,12 @@
+{
+  "purchase_id": "replenish-001",
+  "requester_id": "buyer",
+  "supplier_id": "supplier-001",
+  "supplier_name": "Sample supplier",
+  "location_id": "warehouse",
+  "location_name": "Warehouse",
+  "items": [
+    {"sku": "part", "name": "Replacement part", "unit": "item", "reorder_below": 3, "target_quantity": 10, "unit_price_minor": 250},
+    {"sku": "material", "name": "Bulk material", "unit": "gram", "reorder_below": 5, "target_quantity": 20, "unit_price_minor": 15}
+  ]
+}

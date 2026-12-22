@@ -1,0 +1,28 @@
+name: Check purchasing reference application
+
+on:
+  push:
+    paths: ['examples/purchasing/**', 'packages/python-core/**', 'libraries/inventory/**', 'libraries/procurement/**', 'libraries/accounting/**', '.github/workflows/check-purchasing.yml']
+  pull_request:
+    paths: ['examples/purchasing/**', 'packages/python-core/**', 'libraries/inventory/**', 'libraries/procurement/**', 'libraries/accounting/**', '.github/workflows/check-purchasing.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  purchasing:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r examples/purchasing/requirements.txt
+      - run: python -m pip check
+      - run: python examples/purchasing/demo.py
+      - run: python -m unittest discover -s examples/purchasing -p 'test_*.py' -v

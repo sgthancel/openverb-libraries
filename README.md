@@ -84,6 +84,8 @@ python -m unittest discover -s libraries/spreadsheets/tests -v
 
 See the [document packet example](examples/document-packets/) for a workflow that combines the published Documents and PDF adapters.
 
+See the [purchasing reference application](examples/purchasing/) for a complete, recoverable procurement workflow combining Inventory, Procurement and Accounting with the governed Python runtime.
+
 ## Add a library
 
 ```sh
