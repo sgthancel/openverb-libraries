@@ -4,6 +4,8 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 
 The [OpenVerb Python Core](packages/python-core/) is maintained here alongside its Python library consumers. Core 0.2 adds typed validation, governed execution, approval hooks, and JavaScript-compatible receipts. See [the compatibility checks](tools/check_python_compat.py).
 
+The [OpenVerb Python MCP bridge](packages/python-mcp/) exposes host-selected actions from these libraries to MCP clients through the governed Python runtime. Its [MCP compatibility suite](tools/check_python_mcp_compat.py) exercises the installed Python libraries using an MCP client and server.
+
 | Library | Status | Implementation |
 |---|---|---|
 | [Spreadsheets](libraries/spreadsheets/) | Pilot | Python adapter for local XLSX workbooks |

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openverb-mcp"
+version = "0.1.0"
+description = "Expose governed Python OpenVerb actions as MCP tools"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["openverb>=0.2,<0.3", "mcp>=1.30,<2"]
+
+[project.scripts]
+openverb-python-mcp = "openverb_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://openverb.org"
+Repository = "https://github.com/sgthancel/openverb-libraries/tree/main/packages/python-mcp"
+
+[tool.setuptools.packages.find]
+where = ["src"]

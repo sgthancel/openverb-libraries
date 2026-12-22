@@ -1,0 +1,40 @@
+name: Check OpenVerb Python MCP
+
+on:
+  push:
+    paths: ['packages/python-mcp/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
+  pull_request:
+    paths: ['packages/python-mcp/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip wheel --no-deps ./packages/python-mcp -w dist
+      - name: Install public domain libraries and bridge wheel
+        shell: python
+        run: |
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          wheel, = Path("dist").glob("*.whl")
+          libraries = sorted(p.name for p in Path("libraries").iterdir() if (p / "pyproject.toml").exists())
+          assert len(libraries) == 30, libraries
+          specs = [f"openverb-{name}{'[demo]' if name == 'pdf' else ''}==0.1.1" for name in libraries]
+          subprocess.run([sys.executable, "-m", "pip", "install", str(wheel), "openverb==0.2.0", *specs], check=True)
+          subprocess.run([sys.executable, "-m", "pip", "check"], check=True)
+      - run: python -m unittest discover -s packages/python-mcp/tests -v
+      - run: python tools/check_python_mcp_compat.py --workers 3

@@ -1,0 +1,51 @@
+name: Publish OpenVerb Python MCP
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload the verified Python MCP bridge wheel to production PyPI
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  compatibility:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check-python-mcp.yml
+
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip wheel --no-deps ./packages/python-mcp -w dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-mcp-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish
+    needs: [compatibility, build]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-mcp-wheel
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
