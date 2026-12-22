@@ -52,6 +52,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Rate Limit](libraries/rate-limit/) | npm pilot | Host-configured action quotas and scoped fixed-window enforcement |
 | [Idempotency](libraries/idempotency/) | npm pilot | Persistent scoped execution claims and replay of recorded results |
 | [Events](libraries/events/) | npm pilot | Scoped subscriptions and asynchronous runtime event dispatch |
+| [Checkpoints](libraries/checkpoints/) | npm pilot | Durable sequential workflow progress and safe action replay |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 

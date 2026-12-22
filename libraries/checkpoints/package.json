@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/checkpoints",
+  "version": "0.1.0",
+  "description": "Durable OpenVerb workflow checkpoints and resumable sequential execution.",
+  "type": "module",
+  "exports": {".": "./src/index.js"},
+  "files": ["src", "examples"],
+  "engines": {"node": ">=22.13.0"},
+  "dependencies": {"@openverb/workflows": "0.1.0"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/checkpoints"
+  },
+  "publishConfig": {"access": "public"}
+}
