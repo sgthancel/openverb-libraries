@@ -54,6 +54,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Events](libraries/events/) | npm pilot | Scoped subscriptions and asynchronous runtime event dispatch |
 | [Checkpoints](libraries/checkpoints/) | npm pilot | Durable sequential workflow progress and safe action replay |
 | [Notifications](libraries/notifications/) | npm pilot | Durable tenant-scoped execution and approval notification delivery |
+| [Inventory](libraries/inventory/) | Pilot | Persistent product and location records, stock balances, and atomic stock movements |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 

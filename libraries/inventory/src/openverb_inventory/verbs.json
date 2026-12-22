@@ -1,0 +1,244 @@
+{
+  "namespace": "openverb.inventory",
+  "version": "0.1.0",
+  "description": "Track products, locations, and stock movements in a host-selected SQLite database.",
+  "verbs": [
+    {
+      "name": "inventory.register_product",
+      "category": "inventory",
+      "description": "Register a product with a unique SKU and fixed base unit.",
+      "params": {
+        "sku": {
+          "type": "string",
+          "description": "Unique product SKU.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Product display name.",
+          "required": true
+        },
+        "unit": {
+          "type": "string",
+          "description": "Counted base unit, such as item or gram.",
+          "required": true
+        }
+      },
+      "returns": {
+        "product": {
+          "type": "object",
+          "description": "Product record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "inventory.register_location",
+      "category": "inventory",
+      "description": "Register a stock location.",
+      "params": {
+        "location_id": {
+          "type": "string",
+          "description": "Unique stock location identifier.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Location display name.",
+          "required": true
+        }
+      },
+      "returns": {
+        "location": {
+          "type": "object",
+          "description": "Location record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "inventory.list_products",
+      "category": "inventory",
+      "description": "List registered products in SKU order.",
+      "params": {
+        "limit": {
+          "type": "number",
+          "description": "Maximum returned records, 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Number of rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "products": {
+          "type": "array<object>",
+          "description": "Product records."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "inventory.list_locations",
+      "category": "inventory",
+      "description": "List registered stock locations in identifier order.",
+      "params": {
+        "limit": {
+          "type": "number",
+          "description": "Maximum returned records, 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Number of rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "locations": {
+          "type": "array<object>",
+          "description": "Location records."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "inventory.balance",
+      "category": "inventory",
+      "description": "Inspect current stock at one location or across locations.",
+      "params": {
+        "sku": {
+          "type": "string",
+          "description": "Unique product SKU.",
+          "required": true
+        },
+        "location_id": {
+          "type": "string",
+          "description": "Optional location filter.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum returned records, 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Number of rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "sku": {
+          "type": "string",
+          "description": "Product SKU."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Product base unit."
+        },
+        "balances": {
+          "type": "array<object>",
+          "description": "Location quantities."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "inventory.move",
+      "category": "inventory",
+      "description": "Receive, issue, or transfer a quantity with an immutable movement identifier.",
+      "params": {
+        "movement_id": {
+          "type": "string",
+          "description": "Stable unique movement identifier.",
+          "required": true
+        },
+        "sku": {
+          "type": "string",
+          "description": "Unique product SKU.",
+          "required": true
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Positive whole base units.",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "description": "Host-supplied reason for movement.",
+          "required": true
+        },
+        "source": {
+          "type": "string",
+          "description": "Optional source location for issue or transfer.",
+          "required": false
+        },
+        "destination": {
+          "type": "string",
+          "description": "Optional destination location for receipt or transfer.",
+          "required": false
+        }
+      },
+      "returns": {
+        "movement": {
+          "type": "object",
+          "description": "Original movement and resulting balances."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "inventory.history",
+      "category": "inventory",
+      "description": "List stock movements with optional product filtering.",
+      "params": {
+        "sku": {
+          "type": "string",
+          "description": "Optional product filter.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum returned records, 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Number of rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "movements": {
+          "type": "array<object>",
+          "description": "Movement history in recorded order."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    }
+  ]
+}
