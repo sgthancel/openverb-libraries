@@ -58,6 +58,7 @@ A standalone monorepo for new domain libraries for OpenVerb, the open standard f
 | [Invoicing](libraries/invoicing/) | Pilot | Exact invoice calculations and persistent draft, issue, and void records |
 | [Accounting](libraries/accounting/) | Pilot | Persistent double-entry journal, account balances, and trial balances |
 | [Expenses](libraries/expenses/) | Pilot | Persistent expense submissions, categorization, review decisions, and grouped reports |
+| [Procurement](libraries/procurement/) | Pilot | Suppliers, reviewed purchase requests, orders, and partial goods receipts |
 
 Each library keeps its canonical OpenVerb manifest, adapter, examples, tests, and package metadata together. Each releasable package has its own version and build artifact. A draft is a workspace entry while its verb contract and implementation are developed.
 

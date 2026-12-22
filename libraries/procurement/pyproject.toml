@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openverb-procurement"
+version = "0.1.0"
+requires-python = ">=3.11"
+readme = "README.md"
+description = "Manage suppliers, purchase requests, purchase orders, and goods receipts with OpenVerb"
+dependencies = ["openverb>=0.1,<0.2"]
+
+[tool.setuptools.package-data]
+openverb_procurement = ["verbs.json"]

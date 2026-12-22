@@ -1,0 +1,372 @@
+{
+  "namespace": "openverb.procurement",
+  "version": "0.1.0",
+  "description": "Track suppliers, reviewed purchase requests, orders, and goods receipts.",
+  "verbs": [
+    {
+      "name": "supplier.register",
+      "category": "procurement",
+      "description": "Register an immutable supplier ID.",
+      "params": {
+        "supplier_id": {
+          "type": "string",
+          "description": "Stable supplier identifier.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Supplier name.",
+          "required": true
+        }
+      },
+      "returns": {
+        "supplier": {
+          "type": "object",
+          "description": "Supplier record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "supplier.list",
+      "category": "procurement",
+      "description": "List suppliers.",
+      "params": {
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "suppliers": {
+          "type": "array<object>",
+          "description": "Suppliers."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "purchase.request",
+      "category": "procurement",
+      "description": "Submit a purchase request.",
+      "params": {
+        "request_id": {
+          "type": "string",
+          "description": "Stable purchase request identifier.",
+          "required": true
+        },
+        "requester_id": {
+          "type": "string",
+          "description": "Requester identifier.",
+          "required": true
+        },
+        "purpose": {
+          "type": "string",
+          "description": "Purchase purpose.",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "description": "Three-letter currency code.",
+          "required": true
+        },
+        "minor_unit": {
+          "type": "number",
+          "description": "Currency precision 0 through 6.",
+          "required": true
+        },
+        "lines": {
+          "type": "array<object>",
+          "description": "Lines with ID, description, unit, quantity and unit price.",
+          "required": true
+        }
+      },
+      "returns": {
+        "request": {
+          "type": "object",
+          "description": "Purchase request record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "purchase.review",
+      "category": "procurement",
+      "description": "Review a pending purchase request.",
+      "params": {
+        "request_id": {
+          "type": "string",
+          "description": "Stable purchase request identifier.",
+          "required": true
+        },
+        "reviewer_id": {
+          "type": "string",
+          "description": "Reviewer ID.",
+          "required": true
+        },
+        "decision": {
+          "type": "string",
+          "description": "Approved or rejected.",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "description": "Review reason.",
+          "required": true
+        }
+      },
+      "returns": {
+        "request": {
+          "type": "object",
+          "description": "Purchase request record."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether a state changed."
+        }
+      }
+    },
+    {
+      "name": "purchase.get",
+      "category": "procurement",
+      "description": "Retrieve a purchase request.",
+      "params": {
+        "request_id": {
+          "type": "string",
+          "description": "Stable purchase request identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "request": {
+          "type": "object",
+          "description": "Purchase request record."
+        }
+      }
+    },
+    {
+      "name": "purchase.list",
+      "category": "procurement",
+      "description": "List purchase request summaries.",
+      "params": {
+        "status": {
+          "type": "string",
+          "description": "Optional request status.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "requests": {
+          "type": "array<object>",
+          "description": "Request summaries."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "order.create",
+      "category": "procurement",
+      "description": "Create an order for an approved request.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable purchase order identifier.",
+          "required": true
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Stable purchase request identifier.",
+          "required": true
+        },
+        "supplier_id": {
+          "type": "string",
+          "description": "Stable supplier identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "order": {
+          "type": "object",
+          "description": "Order and received quantities."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "order.get",
+      "category": "procurement",
+      "description": "Retrieve an order.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable purchase order identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "order": {
+          "type": "object",
+          "description": "Order and received quantities."
+        }
+      }
+    },
+    {
+      "name": "order.list",
+      "category": "procurement",
+      "description": "List order summaries.",
+      "params": {
+        "status": {
+          "type": "string",
+          "description": "Optional order status.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "orders": {
+          "type": "array<object>",
+          "description": "Order summaries."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "order.receive",
+      "category": "procurement",
+      "description": "Record a partial or complete goods receipt.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable purchase order identifier.",
+          "required": true
+        },
+        "receipt_id": {
+          "type": "string",
+          "description": "Stable goods receipt ID.",
+          "required": true
+        },
+        "lines": {
+          "type": "array<object>",
+          "description": "Received quantities by line ID.",
+          "required": true
+        }
+      },
+      "returns": {
+        "order": {
+          "type": "object",
+          "description": "Order and received quantities."
+        },
+        "receipt": {
+          "type": "object",
+          "description": "Original goods receipt."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "order.receipts",
+      "category": "procurement",
+      "description": "List goods receipts for an order.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable purchase order identifier.",
+          "required": true
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "receipts": {
+          "type": "array<object>",
+          "description": "Goods receipts."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "order.cancel",
+      "category": "procurement",
+      "description": "Cancel an order with no receipts.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable purchase order identifier.",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "description": "Cancellation reason.",
+          "required": true
+        }
+      },
+      "returns": {
+        "order": {
+          "type": "object",
+          "description": "Order and received quantities."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether a state changed."
+        }
+      }
+    }
+  ]
+}
