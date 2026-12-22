@@ -1,0 +1,341 @@
+{
+  "namespace": "openverb.booking",
+  "version": "0.1.0",
+  "description": "Manage resource availability and reservations with persistent capacity checks.",
+  "verbs": [
+    {
+      "name": "resource.register",
+      "category": "booking",
+      "description": "Register a resource with a fixed capacity.",
+      "params": {
+        "resource_id": {
+          "type": "string",
+          "description": "Stable resource identifier.",
+          "required": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Resource name.",
+          "required": true
+        },
+        "capacity": {
+          "type": "number",
+          "description": "Positive whole capacity units.",
+          "required": true
+        }
+      },
+      "returns": {
+        "resource": {
+          "type": "object",
+          "description": "Resource record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "resource.list",
+      "category": "booking",
+      "description": "List registered resources.",
+      "params": {
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "resources": {
+          "type": "array<object>",
+          "description": "Resource records."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "availability.check",
+      "category": "booking",
+      "description": "Check minimum free capacity throughout an interval.",
+      "params": {
+        "resource_id": {
+          "type": "string",
+          "description": "Stable resource identifier.",
+          "required": true
+        },
+        "start": {
+          "type": "string",
+          "description": "Inclusive offset-aware start time.",
+          "required": true
+        },
+        "end": {
+          "type": "string",
+          "description": "Exclusive offset-aware end time.",
+          "required": true
+        },
+        "units": {
+          "type": "number",
+          "description": "Positive number of capacity units, default one.",
+          "required": false
+        }
+      },
+      "returns": {
+        "resource_id": {
+          "type": "string",
+          "description": "Resource ID."
+        },
+        "start": {
+          "type": "string",
+          "description": "Normalized start time."
+        },
+        "end": {
+          "type": "string",
+          "description": "Normalized end time."
+        },
+        "capacity": {
+          "type": "number",
+          "description": "Resource capacity."
+        },
+        "available_units": {
+          "type": "number",
+          "description": "Minimum free units during the interval."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether requested units fit."
+        }
+      }
+    },
+    {
+      "name": "reservation.book",
+      "category": "booking",
+      "description": "Create a reservation without exceeding resource capacity.",
+      "params": {
+        "reservation_id": {
+          "type": "string",
+          "description": "Stable reservation identifier.",
+          "required": true
+        },
+        "resource_id": {
+          "type": "string",
+          "description": "Stable resource identifier.",
+          "required": true
+        },
+        "customer_id": {
+          "type": "string",
+          "description": "Host-identified customer.",
+          "required": true
+        },
+        "start": {
+          "type": "string",
+          "description": "Inclusive offset-aware start time.",
+          "required": true
+        },
+        "end": {
+          "type": "string",
+          "description": "Exclusive offset-aware end time.",
+          "required": true
+        },
+        "units": {
+          "type": "number",
+          "description": "Positive number of capacity units, default one.",
+          "required": false
+        }
+      },
+      "returns": {
+        "reservation": {
+          "type": "object",
+          "description": "Current reservation record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "reservation.get",
+      "category": "booking",
+      "description": "Retrieve a reservation.",
+      "params": {
+        "reservation_id": {
+          "type": "string",
+          "description": "Stable reservation identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "reservation": {
+          "type": "object",
+          "description": "Current reservation record."
+        }
+      }
+    },
+    {
+      "name": "reservation.list",
+      "category": "booking",
+      "description": "List reservations with optional resource, status and interval filters.",
+      "params": {
+        "resource_id": {
+          "type": "string",
+          "description": "Optional resource ID.",
+          "required": false
+        },
+        "customer_id": {
+          "type": "string",
+          "description": "Optional customer ID.",
+          "required": false
+        },
+        "status": {
+          "type": "string",
+          "description": "Optional confirmed or cancelled status.",
+          "required": false
+        },
+        "start": {
+          "type": "string",
+          "description": "Optional inclusive interval start.",
+          "required": false
+        },
+        "end": {
+          "type": "string",
+          "description": "Optional exclusive interval end.",
+          "required": false
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "reservations": {
+          "type": "array<object>",
+          "description": "Matching reservations."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "reservation.reschedule",
+      "category": "booking",
+      "description": "Atomically move an active reservation to a new time interval.",
+      "params": {
+        "reservation_id": {
+          "type": "string",
+          "description": "Stable reservation identifier.",
+          "required": true
+        },
+        "change_id": {
+          "type": "string",
+          "description": "Stable rescheduling ID.",
+          "required": true
+        },
+        "start": {
+          "type": "string",
+          "description": "Inclusive offset-aware start time.",
+          "required": true
+        },
+        "end": {
+          "type": "string",
+          "description": "Exclusive offset-aware end time.",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for the change.",
+          "required": true
+        }
+      },
+      "returns": {
+        "reservation": {
+          "type": "object",
+          "description": "Current reservation record."
+        },
+        "change": {
+          "type": "object",
+          "description": "Original rescheduling record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a new record was created."
+        }
+      }
+    },
+    {
+      "name": "reservation.history",
+      "category": "booking",
+      "description": "List recorded rescheduling changes.",
+      "params": {
+        "reservation_id": {
+          "type": "string",
+          "description": "Stable reservation identifier.",
+          "required": true
+        },
+        "limit": {
+          "type": "number",
+          "description": "Maximum rows 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "number",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "changes": {
+          "type": "array<object>",
+          "description": "Rescheduling history."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      }
+    },
+    {
+      "name": "reservation.cancel",
+      "category": "booking",
+      "description": "Cancel a reservation and release its capacity.",
+      "params": {
+        "reservation_id": {
+          "type": "string",
+          "description": "Stable reservation identifier.",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for the change.",
+          "required": true
+        }
+      },
+      "returns": {
+        "reservation": {
+          "type": "object",
+          "description": "Current reservation record."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the state changed."
+        }
+      }
+    }
+  ]
+}
