@@ -59,6 +59,7 @@ The [OpenVerb Python MCP bridge](packages/python-mcp/) exposes host-selected act
 | [Checkpoints](libraries/checkpoints/) | npm pilot | Durable sequential workflow progress and safe action replay |
 | [Notifications](libraries/notifications/) | npm pilot | Durable tenant-scoped execution and approval notification delivery |
 | [Inventory](libraries/inventory/) | Pilot | Persistent product and location records, stock balances, and atomic stock movements |
+| [Product Catalog](libraries/product-catalog/) | Release candidate | Product metadata, categories, SKU variants and exact currency prices, with Inventory integration |
 | [Invoicing](libraries/invoicing/) | Pilot | Exact invoice calculations and persistent draft, issue, and void records |
 | [Accounting](libraries/accounting/) | Pilot | Persistent double-entry journal, account balances, and trial balances |
 | [Expenses](libraries/expenses/) | Pilot | Persistent expense submissions, categorization, review decisions, and grouped reports |

@@ -2,9 +2,9 @@ name: Check OpenVerb Python MCP
 
 on:
   push:
-    paths: ['packages/python-mcp/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
+    paths: ['packages/python-mcp/**', 'libraries/product-catalog/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
   pull_request:
-    paths: ['packages/python-mcp/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
+    paths: ['packages/python-mcp/**', 'libraries/product-catalog/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
   workflow_call:
 
 permissions:
@@ -23,17 +23,24 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip wheel --no-deps ./packages/python-mcp -w dist
-      - name: Install public domain libraries and bridge wheel
+      - name: Install public domain libraries, catalog candidate and bridge wheel
         shell: python
         run: |
           from pathlib import Path
           import subprocess
           import sys
+          import tomllib
 
           wheel, = Path("dist").glob("*.whl")
-          libraries = sorted(p.name for p in Path("libraries").iterdir() if (p / "pyproject.toml").exists())
-          assert len(libraries) == 30, libraries
-          specs = [f"openverb-{name}{'[demo]' if name == 'pdf' else ''}==0.1.1" for name in libraries]
+          libraries = sorted(p for p in Path("libraries").iterdir() if (p / "pyproject.toml").exists())
+          specs = []
+          for library in libraries:
+              if library.name == "product-catalog":
+                  specs.append(str(library.resolve()))
+              else:
+                  project = tomllib.loads((library / "pyproject.toml").read_text())["project"]
+                  extra = "[demo]" if library.name == "pdf" else ""
+                  specs.append(f"{project['name']}{extra}=={project['version']}")
           subprocess.run([sys.executable, "-m", "pip", "install", str(wheel), "openverb==0.2.0", *specs], check=True)
           subprocess.run([sys.executable, "-m", "pip", "check"], check=True)
       - run: python -m unittest discover -s packages/python-mcp/tests -v

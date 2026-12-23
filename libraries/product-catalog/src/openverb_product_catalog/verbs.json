@@ -1,0 +1,429 @@
+{
+  "namespace": "openverb.product_catalog",
+  "version": "0.1.0",
+  "description": "Manage product descriptions, categories, SKU variants and exact currency prices.",
+  "verbs": [
+    {
+      "name": "catalog.product.register",
+      "category": "product_catalog",
+      "description": "Register a product family with display metadata.",
+      "params": {
+        "product_id": {
+          "type": "string",
+          "description": "Stable catalog product family ID.",
+          "required": true
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Product description; may be empty.",
+          "required": true
+        },
+        "categories": {
+          "type": "array<string>",
+          "description": "Unique category labels.",
+          "required": true
+        }
+      },
+      "returns": {
+        "product": {
+          "type": "object",
+          "description": "Product family record with metadata and revision."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a record was created."
+        }
+      },
+      "effects": [
+        "catalog.product.register"
+      ]
+    },
+    {
+      "name": "catalog.product.update",
+      "category": "product_catalog",
+      "description": "Replace catalog product metadata using its expected revision.",
+      "params": {
+        "product_id": {
+          "type": "string",
+          "description": "Stable catalog product family ID.",
+          "required": true
+        },
+        "expected_revision": {
+          "type": "integer",
+          "description": "Current record revision; use 0 only to create a price.",
+          "required": true
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title.",
+          "required": true
+        },
+        "description": {
+          "type": "string",
+          "description": "Product description; may be empty.",
+          "required": true
+        },
+        "categories": {
+          "type": "array<string>",
+          "description": "Unique category labels.",
+          "required": true
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the catalog record is active.",
+          "required": true
+        }
+      },
+      "returns": {
+        "product": {
+          "type": "object",
+          "description": "Product family record with metadata and revision."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether a record was changed or created."
+        }
+      },
+      "effects": [
+        "catalog.product.update"
+      ]
+    },
+    {
+      "name": "catalog.product.get",
+      "category": "product_catalog",
+      "description": "Read one product family.",
+      "params": {
+        "product_id": {
+          "type": "string",
+          "description": "Stable catalog product family ID.",
+          "required": true
+        }
+      },
+      "returns": {
+        "product": {
+          "type": "object",
+          "description": "Product family record with metadata and revision."
+        }
+      },
+      "effects": []
+    },
+    {
+      "name": "catalog.product.list",
+      "category": "product_catalog",
+      "description": "List product families with optional text, category and activity filters.",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "Literal title or description search.",
+          "required": false
+        },
+        "category": {
+          "type": "string",
+          "description": "Exact category label.",
+          "required": false
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the catalog record is active.",
+          "required": false
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of records, 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "description": "Number of records to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "products": {
+          "type": "array<object>",
+          "description": "Product family records ordered by product ID."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      },
+      "effects": []
+    },
+    {
+      "name": "catalog.variant.register",
+      "category": "product_catalog",
+      "description": "Register a unique SKU and its option attributes for a product family.",
+      "params": {
+        "product_id": {
+          "type": "string",
+          "description": "Stable catalog product family ID.",
+          "required": true
+        },
+        "sku": {
+          "type": "string",
+          "description": "Exact SKU shared with inventory systems.",
+          "required": true
+        },
+        "attributes": {
+          "type": "object",
+          "description": "Unique variant option names and nonempty string values.",
+          "required": true
+        }
+      },
+      "returns": {
+        "variant": {
+          "type": "object",
+          "description": "SKU variant with product ID, attributes, active flag and revision."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether a record was created."
+        }
+      },
+      "effects": [
+        "catalog.variant.register"
+      ]
+    },
+    {
+      "name": "catalog.variant.update",
+      "category": "product_catalog",
+      "description": "Replace variant attributes and activity using its expected revision.",
+      "params": {
+        "sku": {
+          "type": "string",
+          "description": "Exact SKU shared with inventory systems.",
+          "required": true
+        },
+        "expected_revision": {
+          "type": "integer",
+          "description": "Current record revision; use 0 only to create a price.",
+          "required": true
+        },
+        "attributes": {
+          "type": "object",
+          "description": "Unique variant option names and nonempty string values.",
+          "required": true
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the catalog record is active.",
+          "required": true
+        }
+      },
+      "returns": {
+        "variant": {
+          "type": "object",
+          "description": "SKU variant with product ID, attributes, active flag and revision."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether a record was changed or created."
+        }
+      },
+      "effects": [
+        "catalog.variant.update"
+      ]
+    },
+    {
+      "name": "catalog.variant.get",
+      "category": "product_catalog",
+      "description": "Read one variant by exact SKU.",
+      "params": {
+        "sku": {
+          "type": "string",
+          "description": "Exact SKU shared with inventory systems.",
+          "required": true
+        }
+      },
+      "returns": {
+        "variant": {
+          "type": "object",
+          "description": "SKU variant with product ID, attributes, active flag and revision."
+        }
+      },
+      "effects": []
+    },
+    {
+      "name": "catalog.variant.list",
+      "category": "product_catalog",
+      "description": "List SKU variants with optional product and activity filters.",
+      "params": {
+        "product_id": {
+          "type": "string",
+          "description": "Stable catalog product family ID.",
+          "required": false
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the catalog record is active.",
+          "required": false
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of records, 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "description": "Number of records to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "variants": {
+          "type": "array<object>",
+          "description": "Variant records ordered by SKU."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      },
+      "effects": []
+    },
+    {
+      "name": "catalog.price.set",
+      "category": "product_catalog",
+      "description": "Set an exact currency price for a SKU using optimistic revision checks.",
+      "params": {
+        "sku": {
+          "type": "string",
+          "description": "Exact SKU shared with inventory systems.",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "description": "Three-letter uppercase currency code.",
+          "required": true
+        },
+        "minor_unit": {
+          "type": "integer",
+          "description": "Currency decimal precision from 0 through 6.",
+          "required": true
+        },
+        "amount_minor": {
+          "type": "integer",
+          "description": "Nonnegative integer price in currency minor units.",
+          "required": true
+        },
+        "expected_revision": {
+          "type": "integer",
+          "description": "Current record revision; use 0 only to create a price.",
+          "required": true
+        }
+      },
+      "returns": {
+        "price": {
+          "type": "object",
+          "description": "Currency price with minor unit, amount and revision."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether a record was changed or created."
+        }
+      },
+      "effects": [
+        "catalog.price.set"
+      ]
+    },
+    {
+      "name": "catalog.price.get",
+      "category": "product_catalog",
+      "description": "Read the current price for a SKU and currency.",
+      "params": {
+        "sku": {
+          "type": "string",
+          "description": "Exact SKU shared with inventory systems.",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "description": "Three-letter uppercase currency code.",
+          "required": true
+        }
+      },
+      "returns": {
+        "price": {
+          "type": "object",
+          "description": "Currency price with minor unit, amount and revision."
+        }
+      },
+      "effects": []
+    },
+    {
+      "name": "catalog.price.list",
+      "category": "product_catalog",
+      "description": "List a SKU's prices ordered by currency.",
+      "params": {
+        "sku": {
+          "type": "string",
+          "description": "Exact SKU shared with inventory systems.",
+          "required": true
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of records, 1 through 1000.",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "description": "Number of records to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "prices": {
+          "type": "array<object>",
+          "description": "Current prices in each currency."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      },
+      "effects": []
+    },
+    {
+      "name": "catalog.offer.get",
+      "category": "product_catalog",
+      "description": "Read a consistent product, variant and price snapshot for a SKU and currency.",
+      "params": {
+        "sku": {
+          "type": "string",
+          "description": "Exact SKU shared with inventory systems.",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "description": "Three-letter uppercase currency code.",
+          "required": true
+        }
+      },
+      "returns": {
+        "product": {
+          "type": "object",
+          "description": "Product family record with metadata and revision."
+        },
+        "variant": {
+          "type": "object",
+          "description": "SKU variant with product ID, attributes, active flag and revision."
+        },
+        "price": {
+          "type": "object",
+          "description": "Currency price with minor unit, amount and revision."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether both the product and variant are active."
+        }
+      },
+      "effects": []
+    }
+  ]
+}

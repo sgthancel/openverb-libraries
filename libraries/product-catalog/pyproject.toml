@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openverb-product-catalog"
+version = "0.1.0"
+requires-python = ">=3.11"
+readme = "README.md"
+description = "Manage product descriptions, SKU variants, categories and exact prices with OpenVerb"
+dependencies = ["openverb>=0.2,<0.3"]
+
+[project.urls]
+Homepage = "https://openverb.org"
+Repository = "https://github.com/sgthancel/openverb-libraries/tree/main/libraries/product-catalog"
+
+[tool.setuptools.package-data]
+openverb_product_catalog = ["verbs.json"]
