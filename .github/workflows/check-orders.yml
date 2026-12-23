@@ -1,0 +1,40 @@
+name: Check OpenVerb Orders
+
+on:
+  push:
+    paths: ['libraries/orders/**', 'tools/check_python_compat.py', 'tools/check_python_mcp_compat.py', '.github/workflows/check-orders.yml']
+  pull_request:
+    paths: ['libraries/orders/**', 'tools/check_python_compat.py', 'tools/check_python_mcp_compat.py', '.github/workflows/check-orders.yml']
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python tools/check_libraries.py --release orders
+      - run: python -m pip wheel --no-deps ./libraries/orders -w dist
+      - name: Install the orders wheel with public Core, Inventory and MCP
+        shell: python
+        run: |
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          wheel, = Path("dist").glob("*.whl")
+          subprocess.run([sys.executable, "-m", "pip", "install", str(wheel), "openverb==0.2.0",
+                          "openverb-inventory==0.1.1", "openverb-product-catalog==0.1.0", "openverb-mcp==0.1.0"], check=True)
+          subprocess.run([sys.executable, "-m", "pip", "check"], check=True)
+      - run: python tools/check_python_compat.py --demo orders
+      - run: python -m unittest discover -s libraries/orders/tests -v
+      - run: python tools/check_python_mcp_compat.py --demo orders

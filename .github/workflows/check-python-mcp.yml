@@ -2,9 +2,9 @@ name: Check OpenVerb Python MCP
 
 on:
   push:
-    paths: ['packages/python-mcp/**', 'libraries/product-catalog/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
+    paths: ['packages/python-mcp/**', 'libraries/product-catalog/**', 'libraries/orders/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
   pull_request:
-    paths: ['packages/python-mcp/**', 'libraries/product-catalog/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
+    paths: ['packages/python-mcp/**', 'libraries/product-catalog/**', 'libraries/orders/**', 'tools/check_python_mcp_compat.py', '.github/workflows/check-python-mcp.yml']
   workflow_call:
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
           libraries = sorted(p for p in Path("libraries").iterdir() if (p / "pyproject.toml").exists())
           specs = []
           for library in libraries:
-              if library.name == "product-catalog":
+              if library.name in ("product-catalog", "orders"):
                   specs.append(str(library.resolve()))
               else:
                   project = tomllib.loads((library / "pyproject.toml").read_text())["project"]

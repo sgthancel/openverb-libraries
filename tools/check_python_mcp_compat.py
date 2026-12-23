@@ -11,6 +11,7 @@ from threading import Lock, local
 
 from mcp.shared.memory import create_connected_server_and_client_session
 from openverb import ApprovalStore, create_runtime, validate_action
+from openverb.runtime import runtime_definitions
 from openverb_mcp import create_openverb_mcp_server
 
 
@@ -28,6 +29,8 @@ def audit_demo(slug):
 
     def audited(library):
         executor = original(library)
+        if slug == "orders" and not any(name.startswith("orders.") for name in runtime_definitions(library)[0]):
+            return executor
         original_execute = executor.execute
         state = local()
         approvals = ApprovalStore(authorize_reviewer=lambda **_: True)

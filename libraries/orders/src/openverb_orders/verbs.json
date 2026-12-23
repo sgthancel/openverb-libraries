@@ -1,0 +1,164 @@
+{
+  "namespace": "openverb.orders",
+  "version": "0.1.0",
+  "description": "Persistent customer orders and retry-safe fulfillment.",
+  "verbs": [
+    {
+      "name": "orders.create",
+      "category": "orders",
+      "description": "Create an order with immutable catalog price snapshots.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable order identifier.",
+          "required": true
+        },
+        "customer_id": {
+          "type": "string",
+          "description": "Host customer identifier.",
+          "required": true
+        },
+        "currency": {
+          "type": "string",
+          "description": "Three-letter currency code.",
+          "required": true
+        },
+        "location_id": {
+          "type": "string",
+          "description": "Inventory fulfillment location.",
+          "required": true
+        },
+        "lines": {
+          "type": "array<object>",
+          "description": "Unique SKU and positive integer quantity pairs.",
+          "required": true
+        }
+      },
+      "returns": {
+        "order": {
+          "type": "object",
+          "description": "Persistent order record."
+        },
+        "created": {
+          "type": "boolean",
+          "description": "Whether the order was created."
+        }
+      },
+      "effects": [
+        "orders.create"
+      ]
+    },
+    {
+      "name": "orders.get",
+      "category": "orders",
+      "description": "Read an order.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable order identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "order": {
+          "type": "object",
+          "description": "Persistent order record."
+        }
+      },
+      "effects": []
+    },
+    {
+      "name": "orders.list",
+      "category": "orders",
+      "description": "List orders in stable identifier order.",
+      "params": {
+        "limit": {
+          "type": "integer",
+          "description": "Maximum rows.",
+          "required": false
+        },
+        "offset": {
+          "type": "integer",
+          "description": "Rows to skip.",
+          "required": false
+        }
+      },
+      "returns": {
+        "orders": {
+          "type": "array<object>",
+          "description": "Order records."
+        },
+        "truncated": {
+          "type": "boolean",
+          "description": "Whether more rows exist."
+        }
+      },
+      "effects": []
+    },
+    {
+      "name": "orders.confirm",
+      "category": "orders",
+      "description": "Confirm an order after checking current stock.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable order identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "order": {
+          "type": "object",
+          "description": "Persistent order record."
+        }
+      },
+      "effects": [
+        "orders.confirm"
+      ]
+    },
+    {
+      "name": "orders.fulfill",
+      "category": "orders",
+      "description": "Fulfill a confirmed order using durable, idempotent stock movements.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable order identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "order": {
+          "type": "object",
+          "description": "Persistent order record."
+        }
+      },
+      "effects": [
+        "orders.fulfill"
+      ],
+      "requires_confirmation": true
+    },
+    {
+      "name": "orders.cancel",
+      "category": "orders",
+      "description": "Cancel an unfulfilled order.",
+      "params": {
+        "order_id": {
+          "type": "string",
+          "description": "Stable order identifier.",
+          "required": true
+        }
+      },
+      "returns": {
+        "order": {
+          "type": "object",
+          "description": "Persistent order record."
+        }
+      },
+      "effects": [
+        "orders.cancel"
+      ],
+      "requires_confirmation": true
+    }
+  ]
+}

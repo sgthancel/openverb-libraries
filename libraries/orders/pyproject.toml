@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openverb-orders"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Persistent customer orders and retry-safe inventory fulfillment"
+readme = "README.md"
+dependencies = ["openverb>=0.2,<0.3", "openverb-product-catalog>=0.1,<0.2", "openverb-inventory>=0.1.1,<0.2"]
+
+[project.urls]
+Homepage = "https://openverb.org"
+Repository = "https://github.com/sgthancel/openverb-libraries/tree/main/libraries/orders"
+
+[tool.setuptools.package-data]
+openverb_orders = ["verbs.json"]

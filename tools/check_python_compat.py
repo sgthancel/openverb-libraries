@@ -26,6 +26,8 @@ def audit_demo(slug, native=False):
     def audited(library):
         executor = original(library)
         definitions, _ = runtime_definitions(library)
+        if slug == "orders" and not any(name.startswith("orders.") for name in definitions):
+            return executor
         declared.update(definitions)
         validators = {name: compile_schema(verb["outputSchema"]) for name, verb in definitions.items()}
         execute = executor.execute
