@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/workflow-report",
+  "version": "0.1.0",
+  "description": "Summarize OpenVerb workflow and checkpoint results without copying execution payloads.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src", "examples"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/workflow-report"
+  },
+  "publishConfig": { "access": "public" }
+}
