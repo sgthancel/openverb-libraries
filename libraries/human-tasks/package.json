@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/human-tasks",
+  "version": "0.1.0",
+  "description": "Collect durable, tenant-scoped human choices for resumable workflows.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src", "examples"],
+  "engines": { "node": ">=22.13.0" },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/human-tasks"
+  },
+  "publishConfig": { "access": "public" }
+}
