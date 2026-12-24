@@ -105,3 +105,5 @@ python -m pip wheel --no-deps ./libraries/spreadsheets -w dist
 ```
 
 CI builds and installs each pilot wheel in clean environments on Windows and Linux. It runs the spreadsheet tests and the workflow demos. Artifact upload to a package registry is a separate step.
+
+See the [sales reference workflow](examples/sales/) for Catalog pricing, governed Orders fulfillment, Inventory stock movements, and draft invoicing with safe retries.
