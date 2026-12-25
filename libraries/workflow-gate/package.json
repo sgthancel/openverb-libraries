@@ -1,0 +1,21 @@
+{
+  "name": "@openverb/workflow-gate",
+  "version": "0.1.0",
+  "description": "Check candidate workflow outcomes and artifacts against a known baseline.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "bin": { "openverb-workflow-gate": "./src/cli.js" },
+  "files": ["src", "examples"],
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@openverb/artifact-diff": "0.1.0",
+    "@openverb/workflow-diff": "0.1.0"
+  },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/workflow-gate"
+  },
+  "publishConfig": { "access": "public" }
+}
