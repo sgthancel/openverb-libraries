@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/workflow-diff",
+  "version": "0.1.0",
+  "description": "Compare the outcomes of two recorded OpenVerb workflow runs.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src", "examples"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/workflow-diff"
+  },
+  "publishConfig": { "access": "public" }
+}
