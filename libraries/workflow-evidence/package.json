@@ -1,0 +1,21 @@
+{
+  "name": "@openverb/workflow-evidence",
+  "version": "0.1.0",
+  "description": "Package a workflow summary and its matching execution receipts as an artifact handoff.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src", "examples"],
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@openverb/artifact-manifest": "0.1.0",
+    "@openverb/receipt-export": "0.1.0",
+    "@openverb/workflow-report": "0.1.0"
+  },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/workflow-evidence"
+  },
+  "publishConfig": { "access": "public" }
+}
