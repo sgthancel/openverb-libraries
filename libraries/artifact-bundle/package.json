@@ -1,0 +1,20 @@
+{
+  "name": "@openverb/artifact-bundle",
+  "version": "0.1.0",
+  "description": "Export verified OpenVerb artifacts in a portable ZIP with an index.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src/index.js", "examples/evidence-zip.mjs"],
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@openverb/artifact-manifest": "0.1.0",
+    "fflate": "^0.8.2"
+  },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/artifact-bundle"
+  },
+  "publishConfig": { "access": "public" }
+}
