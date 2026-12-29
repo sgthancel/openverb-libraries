@@ -1,0 +1,20 @@
+{
+  "name": "@openverb/workflow-preflight",
+  "version": "0.1.0",
+  "description": "Check an OpenVerb workflow against host definitions and inputs before execution.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src/index.js", "examples/demo.mjs"],
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@openverb/format": "2.0.0-beta.3",
+    "@openverb/workflows": "0.1.0"
+  },
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/workflow-preflight"
+  },
+  "publishConfig": { "access": "public" }
+}
