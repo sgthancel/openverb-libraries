@@ -1,0 +1,16 @@
+{
+  "name": "@openverb/tabular",
+  "version": "0.1.0",
+  "description": "Profile, validate, and partition delimited data with OpenVerb's Tabular rules.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src", "examples/parity"],
+  "engines": { "node": ">=22" },
+  "dependencies": { "fflate": "^0.8.2" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sgthancel/openverb-libraries.git",
+    "directory": "libraries/tabular"
+  },
+  "publishConfig": { "access": "public" }
+}
