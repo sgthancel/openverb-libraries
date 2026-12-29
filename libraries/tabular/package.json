@@ -4,7 +4,7 @@
   "description": "Profile, validate, and partition delimited data with OpenVerb's Tabular rules.",
   "type": "module",
   "exports": "./src/index.js",
-  "files": ["src", "examples/parity"],
+  "files": ["src/index.js", "src/delimited.js", "examples/parity/demo.mjs", "examples/parity/compare.py"],
   "engines": { "node": ">=22" },
   "dependencies": { "fflate": "^0.8.2" },
   "repository": {
